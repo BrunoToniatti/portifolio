@@ -1,0 +1,50 @@
+<section id="processo" class="section" appSectionView="processo" sectionName="Processo">
+  <div class="container">
+    <header class="section-head" appReveal>
+      <span class="eyebrow"><span class="dot"></span> Como trabalhamos</span>
+      <h2>Um processo claro, <span class="text-gradient">do diagnóstico ao crescimento</span></h2>
+      <p>
+        Você acompanha cada etapa e recebe entregas frequentes. Nada de caixa-preta: tecnologia e IA
+        trabalhando com transparência a favor do seu resultado.
+      </p>
+    </header>
+
+    <div class="timeline" appReveal>
+      <span class="line" aria-hidden="true"><span class="fill"></span></span>
+      <ol class="steps">
+        @for (s of steps; track s.title; let i = $index) {
+          <li [style.--i]="i">
+            <span class="node">
+              <app-icon [name]="s.icon" [size]="22" />
+            </span>
+            <span class="step">Etapa 0{{ i + 1 }}</span>
+            <h3>{{ s.title }}</h3>
+            <p>{{ s.description }}</p>
+          </li>
+        }
+      </ol>
+    </div>
+  </div>
+
+  <div class="tech" aria-label="Tecnologias que utilizamos">
+    <p class="tech-label" appReveal>Tecnologias e ferramentas que usamos</p>
+    <div class="marquee">
+      <div class="track">
+        @for (rep of [0, 1]; track rep) {
+          @for (t of techRowA; track t) {
+            <span class="pill" [attr.aria-hidden]="rep === 1">{{ t }}</span>
+          }
+        }
+      </div>
+    </div>
+    <div class="marquee reverse">
+      <div class="track">
+        @for (rep of [0, 1]; track rep) {
+          @for (t of techRowB; track t) {
+            <span class="pill" [attr.aria-hidden]="rep === 1">{{ t }}</span>
+          }
+        }
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,9 +1,7 @@
 import { Routes } from '@angular/router';
-import { PageComponent } from './page/page.component';
+import { HomeComponent } from './pages/home/home.component';
 
 export const routes: Routes = [
-  {
-    path: "",
-    component: PageComponent
-  },
+  { path: '', component: HomeComponent, title: 'Toniatti Software | Sistemas, Sites e IA sob medida' },
+  { path: '**', redirectTo: '' },
 ];

@@ -1,0 +1,42 @@
+<section id="servicos" class="section" appSectionView="servicos" sectionName="Serviços">
+  <div class="container">
+    <header class="section-head" appReveal>
+      <span class="eyebrow"><span class="dot"></span> Serviços</span>
+      <h2>Tudo o que o seu negócio precisa, <span class="text-gradient">com IA integrada</span></h2>
+      <p>
+        Do site que atrai clientes ao sistema que organiza a operação. Cada solução é desenvolvida sob medida
+        e já nasce pronta para receber inteligência artificial.
+      </p>
+    </header>
+
+    <div class="grid">
+      @for (s of services; track s.id; let i = $index) {
+        <article class="card glass" [class.featured]="s.featured" appSpotlight appReveal [revealDelay]="(i % 3) * 90">
+          <div class="top">
+            <span class="icon"><app-icon [name]="s.icon" [size]="24" /></span>
+            <span class="index">0{{ i + 1 }}</span>
+          </div>
+
+          <h3>{{ s.title }}</h3>
+          <p class="desc">{{ s.description }}</p>
+
+          <ul class="features">
+            @for (f of s.features; track f) {
+              <li><app-icon name="check" [size]="14" /> {{ f }}</li>
+            }
+          </ul>
+
+          <div class="ai-line">
+            <app-icon name="sparkles" [size]="16" />
+            <span><b>Com IA:</b> {{ s.aiFeature }}</span>
+          </div>
+
+          <a href="#contato" class="link" (click)="choose($event, s)">
+            Quero este serviço
+            <app-icon name="arrow-up-right" [size]="16" />
+          </a>
+        </article>
+      }
+    </div>
+  </div>
+</section>

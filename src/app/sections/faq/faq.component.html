@@ -1,0 +1,43 @@
+<section id="faq" class="section" appSectionView="faq" sectionName="FAQ">
+  <div class="container layout">
+    <header class="section-head left" appReveal="left">
+      <span class="eyebrow"><span class="dot"></span> Perguntas frequentes</span>
+      <h2>Ficou alguma <span class="text-gradient">dúvida?</span></h2>
+      <p>As respostas para as perguntas mais comuns. Não encontrou a sua? Fale direto com a gente.</p>
+      <a
+        class="btn btn-ghost"
+        [href]="contact.whatsappUrl"
+        target="_blank"
+        rel="noopener"
+        appTrackClick="contact_click"
+        [trackParams]="{ contact_channel: 'whatsapp', interaction_location: 'faq' }"
+      >
+        <app-icon name="whatsapp" [size]="18" />
+        Perguntar no WhatsApp
+      </a>
+    </header>
+
+    <div class="list">
+      @for (item of items; track item.question; let i = $index) {
+        <div class="item" [class.open]="openIndex() === i" appReveal [revealDelay]="i * 60">
+          <button
+            type="button"
+            class="question"
+            [id]="'faq-q-' + i"
+            [attr.aria-expanded]="openIndex() === i"
+            [attr.aria-controls]="'faq-a-' + i"
+            (click)="toggle(i, item)"
+          >
+            <span>{{ item.question }}</span>
+            <span class="toggle"><app-icon name="plus" [size]="18" /></span>
+          </button>
+          <div class="answer" [id]="'faq-a-' + i" role="region" [attr.aria-labelledby]="'faq-q-' + i">
+            <div class="inner">
+              <p>{{ item.answer }}</p>
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</section>

@@ -1,0 +1,84 @@
+<header class="header" [class.scrolled]="scrolled()" [class.open]="menuOpen()">
+  <div class="container bar">
+    <a href="#inicio" class="brand" aria-label="Toniatti Software — início" (click)="go($event, 'inicio', 'logo', 'logo')">
+      <app-logo />
+    </a>
+
+    <nav class="nav" aria-label="Navegação principal">
+      @for (link of links; track link.id) {
+        <a
+          [href]="'#' + link.id"
+          [class.active]="nav.activeSection() === link.id"
+          (click)="go($event, link.id, link.label, 'desktop')"
+        >
+          {{ link.label }}
+        </a>
+      }
+    </nav>
+
+    <div class="actions">
+      <button
+        type="button"
+        class="theme-toggle"
+        (click)="themeService.toggle()"
+        [attr.aria-label]="themeService.theme() === 'dark' ? 'Ativar tema claro' : 'Ativar tema escuro'"
+        [attr.data-theme-state]="themeService.theme()"
+      >
+        <span class="icons">
+          <app-icon name="moon" [size]="18" class="moon" />
+          <app-icon name="sun" [size]="18" class="sun" />
+        </span>
+      </button>
+
+      <a
+        href="#contato"
+        class="btn btn-primary sm cta"
+        (click)="go($event, 'contato', 'Solicitar proposta', 'desktop')"
+        appTrackClick="cta_click"
+        [trackParams]="{ cta_id: 'header_proposta', cta_text: 'Solicitar proposta', cta_location: 'header' }"
+      >
+        Solicitar proposta
+      </a>
+
+      <button
+        type="button"
+        class="menu-toggle"
+        (click)="toggleMenu()"
+        [attr.aria-expanded]="menuOpen()"
+        aria-controls="mobile-menu"
+        [attr.aria-label]="menuOpen() ? 'Fechar menu' : 'Abrir menu'"
+      >
+        <app-icon [name]="menuOpen() ? 'x' : 'menu'" [size]="22" />
+      </button>
+    </div>
+  </div>
+
+  <div class="progress" #progress aria-hidden="true"></div>
+</header>
+
+<div class="mobile-menu" id="mobile-menu" [class.open]="menuOpen()" [attr.aria-hidden]="!menuOpen()">
+  <nav aria-label="Navegação mobile">
+    @for (link of links; track link.id; let i = $index) {
+      <a
+        [href]="'#' + link.id"
+        [style.--i]="i"
+        [attr.tabindex]="menuOpen() ? 0 : -1"
+        [class.active]="nav.activeSection() === link.id"
+        (click)="go($event, link.id, link.label, 'mobile')"
+      >
+        <span class="num">0{{ i + 1 }}</span>
+        {{ link.label }}
+      </a>
+    }
+    <a
+      href="#contato"
+      class="btn btn-primary"
+      [style.--i]="links.length"
+      [attr.tabindex]="menuOpen() ? 0 : -1"
+      (click)="go($event, 'contato', 'Solicitar proposta', 'mobile')"
+    >
+      Solicitar proposta
+      <app-icon name="arrow-right" [size]="18" />
+    </a>
+  </nav>
+</div>

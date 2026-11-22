@@ -1,0 +1,133 @@
+<section id="ia" class="section ai" appSectionView="ia" sectionName="IA - Configurador">
+  <div class="bg-grid" aria-hidden="true"></div>
+
+  <div class="container">
+    <header class="section-head" appReveal>
+      <span class="eyebrow"><span class="dot"></span> O nosso diferencial</span>
+      <h2>IA onde você quiser. <span class="text-gradient">Sem complicação.</span></h2>
+      <p>
+        Escolha as áreas do seu negócio e monte a combinação ideal de recursos de inteligência artificial.
+        Nós integramos tudo aos seus sistemas, e você só aproveita os resultados.
+      </p>
+    </header>
+
+    <div class="tabs" role="tablist" aria-label="Áreas do negócio" appReveal [revealDelay]="80">
+      @for (area of areas; track area.id) {
+        <button
+          type="button"
+          role="tab"
+          class="tab"
+          [id]="'tab-' + area.id"
+          [attr.aria-selected]="area.id === activeId()"
+          [attr.aria-controls]="'panel-' + area.id"
+          [class.active]="area.id === activeId()"
+          (click)="selectArea(area)"
+        >
+          <app-icon [name]="area.icon" [size]="18" />
+          <span>{{ area.label }}</span>
+          @if (countByArea()[area.id]; as count) {
+            <span class="badge">{{ count }}</span>
+          }
+        </button>
+      }
+    </div>
+
+    @for (area of [active()]; track area.id) {
+      <div
+        class="panel"
+        role="tabpanel"
+        [id]="'panel-' + area.id"
+        [attr.aria-labelledby]="'tab-' + area.id"
+      >
+        <div class="info">
+          <h3>{{ area.title }}</h3>
+          <p class="desc">{{ area.description }}</p>
+
+          <p class="hint">
+            <app-icon name="plus" [size]="14" />
+            Toque nos recursos para adicionar à sua solução
+          </p>
+
+          <ul class="modules">
+            @for (m of area.modules; track m.id; let i = $index) {
+              <li [style.--i]="i">
+                <button
+                  type="button"
+                  class="module"
+                  appSpotlight
+                  [class.selected]="lead.hasModule(m.id)"
+                  [attr.aria-pressed]="lead.hasModule(m.id)"
+                  (click)="toggle(area, m)"
+                >
+                  <span class="check">
+                    <app-icon [name]="lead.hasModule(m.id) ? 'check' : 'plus'" [size]="16" />
+                  </span>
+                  <span class="text">
+                    <strong>{{ m.name }}</strong>
+                    <small>{{ m.description }}</small>
+                  </span>
+                </button>
+              </li>
+            }
+          </ul>
+        </div>
+
+        <div class="demo glass">
+          <div class="demo-head">
+            <span class="ai-icon"><app-icon name="bot" [size]="18" /></span>
+            <div>
+              <strong>Assistente Toniatti</strong>
+              <small>{{ area.label }} · demonstração</small>
+            </div>
+          </div>
+          <div class="demo-body">
+            <div class="bubble user">{{ area.demo.question }}</div>
+            <div class="bubble ai">
+              <app-icon name="sparkles" [size]="14" />
+              <span>{{ area.demo.answer }}</span>
+            </div>
+          </div>
+          <div class="demo-input">
+            <span>Pergunte qualquer coisa sobre {{ area.label.toLowerCase() }}…</span>
+            <span class="send"><app-icon name="send" [size]="16" /></span>
+          </div>
+        </div>
+      </div>
+    }
+
+    <div class="summary glass" [class.has-items]="lead.moduleCount() > 0" appReveal [revealDelay]="120">
+      <div class="summary-info">
+        <span class="count">
+          <span class="num">{{ lead.moduleCount() }}</span>
+          {{ lead.moduleCount() === 1 ? 'recurso de IA selecionado' : 'recursos de IA selecionados' }}
+        </span>
+        @if (lead.moduleCount() > 0) {
+          <div class="selected">
+            @for (m of lead.modules(); track m.moduleId) {
+              <button type="button" class="chip ai" (click)="remove(m.moduleId, m.areaId)" [attr.aria-label]="'Remover ' + m.moduleName">
+                {{ m.moduleName }}
+                <app-icon name="x" [size]="12" />
+              </button>
+            }
+          </div>
+        } @else {
+          <p class="empty">Selecione recursos nas áreas acima para montar a IA do seu negócio.</p>
+        }
+      </div>
+      <button type="button" class="btn btn-primary" (click)="requestProposal()">
+        Quero essa IA no meu negócio
+        <app-icon name="arrow-right" [size]="18" />
+      </button>
+    </div>
+
+    <ol class="steps">
+      @for (s of steps; track s.n; let i = $index) {
+        <li appReveal [revealDelay]="i * 100">
+          <span class="n">{{ s.n }}</span>
+          <h4>{{ s.title }}</h4>
+          <p>{{ s.text }}</p>
+        </li>
+      }
+    </ol>
+  </div>
+</section>

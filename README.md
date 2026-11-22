@@ -1,27 +1,57 @@
-# PortFront
+# Toniatti Software
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 17.3.17.
+Site institucional da **Toniatti Software**: sites profissionais, sistemas de gestão, CRM, ERP, CRO & SEO e consultoria, com **inteligência artificial implementada onde o cliente escolher**.
 
-## Development server
+## Destaques
 
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The application will automatically reload if you change any of the source files.
+- **Configurador de IA**: o visitante escolhe áreas do negócio (atendimento, vendas, financeiro, estoque, marketing, gestão), monta uma combinação de recursos de IA e envia junto com o pedido de proposta.
+- **Tema escuro e claro**: respeita a preferência do sistema, lembra a escolha do visitante e não pisca no carregamento.
+- **Animações**: fundo de rede neural em canvas, console de IA animado, revelação ao rolar, brilho que segue o cursor e marquee de tecnologias. Tudo respeita `prefers-reduced-motion`.
+- **Responsivo**, do celular ao desktop, com menu mobile dedicado.
+- **Pronto para GA4 e CRO**: todos os eventos relevantes já são enviados ao `window.dataLayer`, sem dados pessoais. Ver [docs/DATALAYER.md](docs/DATALAYER.md).
+- **Contato via WhatsApp**: o formulário valida os campos e abre o WhatsApp com a mensagem pronta. Nada é armazenado no site.
 
-## Code scaffolding
+## Stack
 
-Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module`.
+Angular 17 (componentes standalone, signals e o novo control flow), TypeScript e SCSS, sem bibliotecas de UI.
 
-## Build
+## Estrutura
 
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory.
+```
+src/app/
+├── core/
+│   ├── analytics/     # dataLayer: serviço, catálogo de eventos e diretivas de rastreamento
+│   ├── content/       # TODO o conteúdo do site (textos, serviços, IA, projetos, FAQ)
+│   ├── lead/          # interesse do visitante (serviço + módulos de IA) para o formulário
+│   ├── navigation/    # seção ativa e rolagem suave
+│   └── theme/         # tema claro/escuro
+├── layout/            # header, footer e botão flutuante de WhatsApp
+├── pages/home/        # composição da página
+├── sections/          # hero, ai-builder, services, process, projects, faq, contact
+└── shared/            # ícones, logo e diretivas de animação (reveal, spotlight)
+```
 
-## Running unit tests
+Para mudar textos, serviços, módulos de IA, projetos ou perguntas, edite só `src/app/core/content/site-content.ts`.
+As cores dos dois temas ficam no topo de `src/styles.scss`.
 
-Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
+## Rodando o projeto
 
-## Running end-to-end tests
+```bash
+npm install
+```
 
-Run `ng e2e` to execute the end-to-end tests via a platform of your choice. To use this command, you need to first add a package that implements end-to-end testing capabilities.
+```bash
+npm start
+```
 
-## Further help
+Acesse `http://localhost:4200/`. Em desenvolvimento, cada evento do dataLayer aparece no console do navegador.
 
-To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI Overview and Command Reference](https://angular.io/cli) page.
+```bash
+npm run build
+```
+
+O build de produção fica em `dist/port_front/browser`.
+
+```bash
+npm test
+```

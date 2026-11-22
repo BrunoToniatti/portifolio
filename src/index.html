@@ -1,11 +1,59 @@
 <!doctype html>
-<html lang="en">
+<html lang="pt-BR" data-theme="dark">
 <head>
   <meta charset="utf-8">
-  <title>Bruno Toniatti</title>
+  <title>Toniatti Software | Sistemas, Sites e IA sob medida</title>
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="icon" type="image/x-icon" href="assets/favicon/logo.png">
+  <meta name="description" content="A Toniatti Software desenvolve sites profissionais, sistemas de gestão, CRM, ERP e estratégias de CRO e SEO com inteligência artificial integrada onde você escolher.">
+  <meta name="theme-color" content="#05060f">
+  <meta name="color-scheme" content="dark light">
+
+  <!-- Open Graph / redes sociais -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="Toniatti Software">
+  <meta property="og:title" content="Toniatti Software | Sistemas, Sites e IA sob medida">
+  <meta property="og:description" content="Sites, sistemas de gestão, CRM, ERP, CRO, SEO e consultoria, com inteligência artificial implementada onde o seu negócio precisa.">
+  <meta property="og:image" content="assets/brand/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" type="image/svg+xml" href="assets/brand/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/brand/favicon-32.png">
+  <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <script>
+    /*
+     * 1) Tema: aplicado antes do Angular carregar para evitar "flash" de tema errado.
+     * 2) dataLayer: inicializado aqui para que qualquer push feito pela aplicação
+     *    fique enfileirado até o GTM/GA4 ser conectado no futuro.
+     */
+    (function () {
+      var theme = 'dark';
+      try {
+        var saved = localStorage.getItem('ts-theme');
+        if (saved === 'light' || saved === 'dark') {
+          theme = saved;
+        } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) {
+          theme = 'light';
+        }
+      } catch (e) { /* storage bloqueado: mantém o escuro */ }
+      document.documentElement.setAttribute('data-theme', theme);
+    })();
+
+    window.dataLayer = window.dataLayer || [];
+  </script>
+
+  <!--
+    ===== GOOGLE TAG MANAGER (FUTURO) =====
+    Quando o GTM for criado, cole aqui o snippet <script> do container
+    e o <noscript> logo após a abertura do <body>.
+    Todos os eventos já são enviados para window.dataLayer (ver docs/DATALAYER.md).
+  -->
 </head>
 <body>
   <app-root></app-root>

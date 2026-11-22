@@ -1,0 +1,123 @@
+<section id="inicio" class="hero" appSectionView="inicio" sectionName="Início">
+  <div class="backdrop" aria-hidden="true">
+    <div class="bg-grid"></div>
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <app-neural-background />
+  </div>
+
+  <div class="container grid">
+    <div class="copy">
+      <span class="eyebrow" appReveal>
+        <span class="dot"></span>
+        IA aplicada ao seu negócio
+      </span>
+
+      <h1 appReveal [revealDelay]="80">
+        Tecnologia sob medida com
+        <span class="text-gradient">inteligência artificial</span>
+        onde você escolher.
+      </h1>
+
+      <p class="typed" appReveal [revealDelay]="160" aria-hidden="true">
+        <span class="prompt">&gt;</span> construímos <span class="word">{{ typed() }}</span><span class="caret"></span>
+      </p>
+
+      <p class="lead" appReveal [revealDelay]="220">
+        A <strong>Toniatti Software</strong> desenvolve sites, sistemas de gestão, CRM e ERP, e implementa IA
+        exatamente nos pontos em que ela gera resultado para você. Você escolhe, nós cuidamos de toda a complexidade.
+      </p>
+
+      <div class="ctas" appReveal [revealDelay]="300">
+        <a href="#contato" class="btn btn-primary" (click)="go($event, 'contato', 'hero_primary', 'Solicitar proposta')">
+          Solicitar proposta
+          <app-icon name="arrow-right" [size]="18" />
+        </a>
+        <a href="#ia" class="btn btn-ghost" (click)="go($event, 'ia', 'hero_secondary', 'Monte sua IA')">
+          <app-icon name="sparkles" [size]="18" />
+          Monte sua IA
+        </a>
+      </div>
+
+      <ul class="highlights" appReveal [revealDelay]="380">
+        <li><app-icon name="code" [size]="16" /> 100% sob medida</li>
+        <li><app-icon name="plug" [size]="16" /> IA plug &amp; play</li>
+        <li><app-icon name="shield" [size]="16" /> Segurança e LGPD</li>
+      </ul>
+    </div>
+
+    <div class="visual" appReveal="scale" [revealDelay]="200">
+      <div class="console glass" [class.fading]="step() === -1">
+        <div class="console-head">
+          <div class="dots"><i></i><i></i><i></i></div>
+          <span class="path">toniatti.ai/<b>{{ scenario().module.toLowerCase() }}</b></span>
+          <span class="live"><span></span>online</span>
+        </div>
+
+        <div class="modules">
+          @for (s of scenarios; track s.module; let i = $index) {
+            <span class="module" [class.active]="i === scenarioIndex()">
+              <app-icon [name]="s.icon" [size]="14" />
+              {{ s.module }}
+            </span>
+          }
+        </div>
+
+        <div class="chat" aria-live="off">
+          @if (step() >= 0) {
+            <div class="msg user">
+              <span class="avatar">Você</span>
+              <p>{{ scenario().question }}</p>
+            </div>
+          }
+
+          @if (step() === 1) {
+            <div class="msg ai">
+              <span class="avatar ai-avatar"><app-icon name="sparkles" [size]="14" /></span>
+              <p class="typing"><i></i><i></i><i></i></p>
+            </div>
+          }
+
+          @if (step() >= 2) {
+            <div class="msg ai">
+              <span class="avatar ai-avatar"><app-icon name="sparkles" [size]="14" /></span>
+              <p>{{ scenario().answer }}</p>
+            </div>
+          }
+
+          @if (step() >= 3) {
+            <div class="actions">
+              @for (tag of scenario().tags; track tag) {
+                <span class="chip ai"><app-icon name="check" [size]="12" /> {{ tag }}</span>
+              }
+            </div>
+          }
+        </div>
+
+        <div class="console-foot">
+          <app-icon name="cpu" [size]="14" />
+          <span>Modelo conectado aos seus dados</span>
+          <span class="bar"><span></span></span>
+        </div>
+      </div>
+
+      <div class="float-card card-a glass">
+        <span class="label">Conversão</span>
+        <strong>+ CRO</strong>
+        <svg viewBox="0 0 120 40" class="spark" aria-hidden="true">
+          <path d="M0 34 L15 30 L30 32 L45 22 L60 25 L75 14 L90 17 L105 6 L120 8" />
+        </svg>
+      </div>
+
+      <div class="float-card card-b glass">
+        <app-icon name="zap" [size]="16" />
+        <span>Automação ativa</span>
+      </div>
+    </div>
+  </div>
+
+  <a href="#ia" class="scroll-hint" aria-label="Rolar para a próxima seção" (click)="go($event, 'ia', 'hero_scroll', 'Rolar')">
+    <span></span>
+  </a>
+</section>

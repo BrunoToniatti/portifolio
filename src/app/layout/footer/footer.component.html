@@ -1,0 +1,105 @@
+<footer class="footer">
+  <div class="glow" aria-hidden="true"></div>
+
+  <div class="container">
+    <div class="top">
+      <div class="about">
+        <app-logo />
+        <p>
+          Software sob medida com inteligência artificial implementada onde o seu negócio precisa.
+          Sites, sistemas, CRM, ERP, CRO, SEO e consultoria em um só parceiro.
+        </p>
+        <div class="social">
+          <a
+            [href]="contact.whatsappUrl"
+            target="_blank"
+            rel="noopener"
+            aria-label="WhatsApp"
+            appTrackClick="contact_click"
+            [trackParams]="{ contact_channel: 'whatsapp', interaction_location: 'footer' }"
+          >
+            <app-icon name="whatsapp" [size]="18" />
+          </a>
+          <a
+            [href]="contact.instagramUrl"
+            target="_blank"
+            rel="noopener"
+            aria-label="Instagram"
+            appTrackClick="contact_click"
+            [trackParams]="{ contact_channel: 'instagram', interaction_location: 'footer' }"
+          >
+            <app-icon name="instagram" [size]="18" />
+          </a>
+          <a
+            [href]="contact.githubUrl"
+            target="_blank"
+            rel="noopener"
+            aria-label="GitHub"
+            appTrackClick="contact_click"
+            [trackParams]="{ contact_channel: 'github', interaction_location: 'footer' }"
+          >
+            <app-icon name="github" [size]="18" />
+          </a>
+        </div>
+      </div>
+
+      <div class="col">
+        <h4>Serviços</h4>
+        <ul>
+          @for (s of services; track s.id) {
+            <li>
+              <a href="#contato" (click)="pickService($event, s.id, s.title)">{{ s.title }}</a>
+            </li>
+          }
+        </ul>
+      </div>
+
+      <div class="col">
+        <h4>Empresa</h4>
+        <ul>
+          @for (link of links; track link.id) {
+            <li>
+              <a [href]="'#' + link.id" (click)="go($event, link.id, link.label)">{{ link.label }}</a>
+            </li>
+          }
+          <li><a href="#contato" (click)="go($event, 'contato', 'Contato')">Contato</a></li>
+        </ul>
+      </div>
+
+      <div class="col">
+        <h4>Fale com a gente</h4>
+        <ul>
+          <li>
+            <a
+              [href]="contact.whatsappUrl"
+              target="_blank"
+              rel="noopener"
+              appTrackClick="contact_click"
+              [trackParams]="{ contact_channel: 'whatsapp', interaction_location: 'footer_list' }"
+            >
+              WhatsApp
+            </a>
+          </li>
+          <li>
+            <a
+              [href]="contact.instagramUrl"
+              target="_blank"
+              rel="noopener"
+              appTrackClick="contact_click"
+              [trackParams]="{ contact_channel: 'instagram', interaction_location: 'footer_list' }"
+            >
+              Instagram
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="wordmark" aria-hidden="true">TONIATTI</div>
+
+    <div class="bottom">
+      <span>© {{ year }} Toniatti Software. Todos os direitos reservados.</span>
+      <span class="status"><span class="dot"></span> Sistemas operando com IA</span>
+    </div>
+  </div>
+</footer>

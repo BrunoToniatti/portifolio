@@ -1,29 +1,29 @@
 import { TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
 import { AppComponent } from './app.component';
 
 describe('AppComponent', () => {
   beforeEach(async () => {
+    window.dataLayer = [];
     await TestBed.configureTestingModule({
       imports: [AppComponent],
+      providers: [provideRouter([])],
     }).compileComponents();
   });
 
-  it('should create the app', () => {
-    const fixture = TestBed.createComponent(AppComponent);
-    const app = fixture.componentInstance;
-    expect(app).toBeTruthy();
-  });
-
-  it(`should have the 'port_front' title`, () => {
-    const fixture = TestBed.createComponent(AppComponent);
-    const app = fixture.componentInstance;
-    expect(app.title).toEqual('port_front');
-  });
-
-  it('should render title', () => {
+  it('cria a aplicação com cabeçalho e rodapé', () => {
     const fixture = TestBed.createComponent(AppComponent);
     fixture.detectChanges();
-    const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('h1')?.textContent).toContain('Hello, port_front');
+    const el = fixture.nativeElement as HTMLElement;
+
+    expect(el.querySelector('app-header')).toBeTruthy();
+    expect(el.querySelector('app-footer')).toBeTruthy();
+  });
+
+  it('envia app_ready ao dataLayer na inicialização', () => {
+    const fixture = TestBed.createComponent(AppComponent);
+    fixture.detectChanges();
+
+    expect(window.dataLayer.some((e) => e['event'] === 'app_ready')).toBeTrue();
   });
 });

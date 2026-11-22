@@ -1,0 +1,131 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  padding: 14px;
+  overflow: hidden;
+  transition:
+    transform .6s var(--ease),
+    border-color .4s,
+    opacity .9s var(--ease) var(--reveal-delay, 0ms),
+    filter .9s var(--ease) var(--reveal-delay, 0ms);
+
+  > * {
+    position: relative;
+    z-index: 1;
+  }
+
+  &:hover {
+    transform: translateY(-6px);
+
+    img {
+      transform: scale(1.04);
+    }
+
+    .visit app-icon {
+      transform: translate(3px, -3px);
+    }
+  }
+}
+
+.browser {
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: var(--bg-soft);
+}
+
+.browser-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border);
+
+  .dots {
+    display: flex;
+    gap: 5px;
+
+    i {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--border-strong);
+    }
+  }
+
+  .url {
+    flex: 1;
+    max-width: 280px;
+    margin-inline: auto;
+    padding: 3px 12px;
+    border-radius: 7px;
+    text-align: center;
+    font-family: var(--font-mono);
+    font-size: .72rem;
+    color: var(--text-dim);
+    background: var(--surface-2);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+
+.shot {
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
+    transition: transform 1.2s var(--ease);
+  }
+}
+
+.info {
+  padding: 22px 12px 10px;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+h3 {
+  margin-top: 16px;
+  font-size: 1.3rem;
+}
+
+p {
+  margin-top: 8px;
+  color: var(--text-muted);
+  font-size: .94rem;
+}
+
+.visit {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 18px;
+  font-weight: 600;
+  font-size: .9rem;
+  color: var(--primary-strong);
+
+  app-icon {
+    transition: transform .35s var(--ease);
+  }
+}
+
+@media (max-width: 800px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}

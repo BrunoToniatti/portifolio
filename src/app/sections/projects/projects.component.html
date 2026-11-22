@@ -1,48 +1,47 @@
 <section id="projetos" class="section" appSectionView="projetos" sectionName="Projetos">
   <div class="container">
-    <header class="section-head" appReveal>
-      <span class="eyebrow"><span class="dot"></span> Projetos entregues</span>
-      <h2>Resultados reais, <span class="text-gradient">no ar e funcionando</span></h2>
+    <header class="section-head" appReveal="stagger">
+      <span class="eyebrow">projetos entregues</span>
+      <h2>Projetos reais, <span class="accent">no ar e funcionando</span></h2>
       <p>Alguns dos projetos desenvolvidos para negócios que confiaram na Toniatti Software.</p>
     </header>
 
     <div class="grid">
       @for (p of projects; track p.url; let i = $index) {
-        <a
-          class="card glass"
-          [href]="p.url"
-          target="_blank"
-          rel="noopener"
-          appSpotlight
-          appReveal
-          [revealDelay]="(i % 2) * 120"
-          (click)="track(p)"
-          [attr.aria-label]="'Abrir o projeto ' + p.title + ' em nova aba'"
-        >
-          <div class="browser">
-            <div class="browser-bar">
-              <span class="dots"><i></i><i></i><i></i></span>
-              <span class="url">{{ host(p.url) }}</span>
+        <div class="cell" appReveal [revealDelay]="(i % 2) * 140">
+          <a
+            class="card project"
+            [href]="p.url"
+            target="_blank"
+            rel="noopener"
+            (click)="track(p)"
+            [attr.aria-label]="'Abrir o projeto ' + p.title + ' em nova aba'"
+          >
+            <div class="browser">
+              <div class="browser-bar">
+                <span class="dots"><i></i><i></i><i></i></span>
+                <span class="url">{{ host(p.url) }}</span>
+              </div>
+              <div class="shot">
+                <img [src]="p.image" [alt]="'Tela do projeto ' + p.title" loading="lazy" decoding="async" width="1200" height="600" />
+              </div>
             </div>
-            <div class="shot">
-              <img [src]="p.image" [alt]="'Tela do projeto ' + p.title" loading="lazy" decoding="async" width="1200" height="600" />
-            </div>
-          </div>
 
-          <div class="info">
-            <div class="tags">
-              @for (t of p.tags; track t) {
-                <span class="chip" [class.ai]="t.includes('IA')">{{ t }}</span>
-              }
+            <div class="info">
+              <div class="tags">
+                @for (t of p.tags; track t) {
+                  <span class="chip">{{ t }}</span>
+                }
+              </div>
+              <h3>{{ p.title }}</h3>
+              <p>{{ p.description }}</p>
+              <span class="visit">
+                Visitar projeto
+                <app-icon name="arrow-up-right" [size]="16" />
+              </span>
             </div>
-            <h3>{{ p.title }}</h3>
-            <p>{{ p.description }}</p>
-            <span class="visit">
-              Visitar projeto
-              <app-icon name="arrow-up-right" [size]="16" />
-            </span>
-          </div>
-        </a>
+          </a>
+        </div>
       }
     </div>
   </div>

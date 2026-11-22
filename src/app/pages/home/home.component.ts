@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { AiBuilderComponent } from '../../sections/ai-builder/ai-builder.component';
+import { AutomationComponent } from '../../sections/automation/automation.component';
 import { ContactComponent } from '../../sections/contact/contact.component';
 import { FaqComponent } from '../../sections/faq/faq.component';
 import { HeroComponent } from '../../sections/hero/hero.component';
@@ -12,8 +12,8 @@ import { ServicesComponent } from '../../sections/services/services.component';
   standalone: true,
   imports: [
     HeroComponent,
-    AiBuilderComponent,
     ServicesComponent,
+    AutomationComponent,
     ProcessComponent,
     ProjectsComponent,
     FaqComponent,
@@ -22,8 +22,8 @@ import { ServicesComponent } from '../../sections/services/services.component';
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <app-hero />
-    <app-ai-builder />
     <app-services />
+    <app-automation />
     <app-process />
     <app-projects />
     <app-faq />

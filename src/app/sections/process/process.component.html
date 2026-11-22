@@ -1,11 +1,11 @@
 <section id="processo" class="section" appSectionView="processo" sectionName="Processo">
   <div class="container">
-    <header class="section-head" appReveal>
-      <span class="eyebrow"><span class="dot"></span> Como trabalhamos</span>
-      <h2>Um processo claro, <span class="text-gradient">do diagnóstico ao crescimento</span></h2>
+    <header class="section-head" appReveal="stagger">
+      <span class="eyebrow">como trabalhamos</span>
+      <h2>Um processo claro, <span class="accent">do diagnóstico à evolução</span></h2>
       <p>
-        Você acompanha cada etapa e recebe entregas frequentes. Nada de caixa-preta: tecnologia e IA
-        trabalhando com transparência a favor do seu resultado.
+        Você acompanha cada etapa e recebe entregas frequentes. Sem caixa-preta: você sabe o que está sendo feito,
+        quando e por quê.
       </p>
     </header>
 
@@ -17,7 +17,7 @@
             <span class="node">
               <app-icon [name]="s.icon" [size]="22" />
             </span>
-            <span class="step">Etapa 0{{ i + 1 }}</span>
+            <span class="step">etapa_0{{ i + 1 }}</span>
             <h3>{{ s.title }}</h3>
             <p>{{ s.description }}</p>
           </li>
@@ -27,7 +27,7 @@
   </div>
 
   <div class="tech" aria-label="Tecnologias que utilizamos">
-    <p class="tech-label" appReveal>Tecnologias e ferramentas que usamos</p>
+    <p class="tech-label" appReveal><span class="eyebrow">stack</span> tecnologias e ferramentas que usamos</p>
     <div class="marquee">
       <div class="track">
         @for (rep of [0, 1]; track rep) {

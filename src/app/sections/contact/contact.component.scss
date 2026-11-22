@@ -5,35 +5,10 @@
   gap: clamp(32px, 5vw, 64px);
   padding: clamp(28px, 5vw, 64px);
   border-radius: var(--radius-xl);
-  border: 1px solid var(--border);
+  border: 1px solid var(--border-strong);
   background: var(--bg-soft);
   overflow: hidden;
   isolation: isolate;
-
-  &::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    padding: 1px;
-    background: var(--gradient-brand);
-    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-    -webkit-mask-composite: xor;
-    mask-composite: exclude;
-    opacity: .55;
-    pointer-events: none;
-  }
-}
-
-.glow {
-  position: absolute;
-  z-index: -1;
-  width: 600px;
-  height: 600px;
-  left: -200px;
-  bottom: -300px;
-  border-radius: 50%;
-  background: radial-gradient(closest-side, var(--glow), transparent);
 }
 
 .bg-grid {
@@ -86,7 +61,7 @@ h2 {
   transition: border-color .3s, transform .35s var(--ease);
 
   &:hover {
-    border-color: var(--primary);
+    border-color: var(--border-strong);
     transform: translateY(-3px);
 
     .arrow {
@@ -117,7 +92,7 @@ h2 {
   place-items: center;
   width: 42px;
   height: 42px;
-  border-radius: 12px;
+  border-radius: 8px;
   color: #fff;
 
   &.whatsapp {
@@ -125,14 +100,14 @@ h2 {
   }
 
   &.instagram {
-    background: linear-gradient(45deg, #f58529, #dd2a7b 50%, #8134af);
+    background: #e4405f;
   }
 }
 
 /* ---------- Formulário ---------- */
 .form-card {
   padding: clamp(22px, 3vw, 32px);
-  background: color-mix(in srgb, var(--surface-solid) 80%, transparent);
+  background: var(--surface);
 }
 
 form {
@@ -166,7 +141,7 @@ form {
   textarea {
     width: 100%;
     padding: 13px 15px;
-    border-radius: 12px;
+    border-radius: 8px;
     border: 1px solid var(--border-strong);
     background: var(--surface);
     font-size: .95rem;
@@ -179,7 +154,7 @@ form {
 
     &:focus {
       border-color: var(--primary);
-      box-shadow: 0 0 0 4px color-mix(in srgb, var(--primary) 18%, transparent);
+      box-shadow: 0 0 0 3px var(--primary-soft);
       background: var(--surface-2);
     }
   }
@@ -191,14 +166,14 @@ form {
 
   small {
     font-size: .8rem;
-    color: #f87171;
+    color: var(--danger);
   }
 
   &.error {
     input,
     select,
     textarea {
-      border-color: #f87171;
+      border-color: var(--danger);
     }
   }
 }
@@ -214,7 +189,7 @@ form {
 
   option {
     color: var(--text);
-    background: var(--surface-solid);
+    background: var(--surface);
   }
 
   app-icon {
@@ -227,30 +202,76 @@ form {
   }
 }
 
-.modules {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
+.automations {
+  border: 0;
 
-  .chip {
-    cursor: pointer;
+  legend {
+    margin-bottom: 7px;
+    font-size: .84rem;
+    font-weight: 500;
+    color: var(--text-muted);
+
+    small {
+      color: var(--text-dim);
+      font-weight: 400;
+    }
   }
 }
 
-.pick-ai {
+.checks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.check {
+  position: relative;
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 12px 15px;
-  border-radius: 12px;
-  border: 1px dashed var(--border-strong);
-  color: var(--text-muted);
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background: var(--surface-2);
   font-size: .9rem;
-  transition: color .3s, border-color .3s;
+  cursor: pointer;
+  transition: border-color .25s, background-color .25s;
+
+  input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .box {
+    display: grid;
+    place-items: center;
+    width: 18px;
+    height: 18px;
+    border-radius: 4px;
+    border: 1px solid var(--border-strong);
+    color: transparent;
+    transition: all .25s;
+  }
 
   &:hover {
-    color: var(--text);
-    border-color: var(--primary);
+    border-color: var(--text-dim);
+  }
+
+  &:has(input:focus-visible) {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+  }
+
+  &.on {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+
+    .box {
+      color: #fff;
+      border-color: var(--accent);
+      background: var(--accent);
+    }
   }
 }
 
@@ -294,9 +315,8 @@ form {
   width: 72px;
   height: 72px;
   border-radius: 50%;
-  color: #fff;
-  background: var(--gradient-brand);
-  box-shadow: 0 16px 40px -12px var(--glow);
+  color: var(--on-primary);
+  background: var(--accent);
 }
 
 @keyframes pop {

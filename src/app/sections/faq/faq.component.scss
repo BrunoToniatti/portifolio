@@ -37,9 +37,9 @@
 
     .toggle {
       transform: rotate(135deg);
-      color: #fff;
-      background: var(--gradient-brand);
-      border-color: transparent;
+      color: var(--on-primary);
+      background: var(--primary);
+      border-color: var(--primary);
     }
 
     .answer {

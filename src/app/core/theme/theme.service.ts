@@ -6,7 +6,7 @@ import { DataLayerService } from '../analytics/data-layer.service';
 export type Theme = 'dark' | 'light';
 
 const STORAGE_KEY = 'ts-theme';
-const THEME_COLOR: Record<Theme, string> = { dark: '#05060f', light: '#f5f6fc' };
+const THEME_COLOR: Record<Theme, string> = { dark: '#0b0f14', light: '#f6f8fa' };
 
 /**
  * Controla o tema claro/escuro.

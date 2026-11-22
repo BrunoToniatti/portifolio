@@ -2,19 +2,19 @@
 <html lang="pt-BR" data-theme="dark">
 <head>
   <meta charset="utf-8">
-  <title>Toniatti Software | Sistemas, Sites e IA sob medida</title>
+  <title>Toniatti Software | Desenvolvimento de sites e sistemas sob medida</title>
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="A Toniatti Software desenvolve sites profissionais, sistemas de gestão, CRM, ERP e estratégias de CRO e SEO com inteligência artificial integrada onde você escolher.">
-  <meta name="theme-color" content="#05060f">
+  <meta name="description" content="A Toniatti Software desenvolve sites profissionais, sistemas de gestão, CRM e ERP sob medida, com CRO, SEO e automações com IA como chat automatizado e relatórios automáticos.">
+  <meta name="theme-color" content="#0b0f14">
   <meta name="color-scheme" content="dark light">
 
   <!-- Open Graph / redes sociais -->
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pt_BR">
   <meta property="og:site_name" content="Toniatti Software">
-  <meta property="og:title" content="Toniatti Software | Sistemas, Sites e IA sob medida">
-  <meta property="og:description" content="Sites, sistemas de gestão, CRM, ERP, CRO, SEO e consultoria, com inteligência artificial implementada onde o seu negócio precisa.">
+  <meta property="og:title" content="Toniatti Software | Desenvolvimento de sites e sistemas sob medida">
+  <meta property="og:description" content="Sites, sistemas de gestão, CRM, ERP, CRO, SEO e consultoria. Automações com IA, como chat e relatórios automáticos, quando fazem sentido.">
   <meta property="og:image" content="assets/brand/og-image.png">
   <meta name="twitter:card" content="summary_large_image">
 
@@ -24,29 +24,57 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 
   <script>
     /*
-     * 1) Tema: aplicado antes do Angular carregar para evitar "flash" de tema errado.
-     * 2) dataLayer: inicializado aqui para que qualquer push feito pela aplicação
-     *    fique enfileirado até o GTM/GA4 ser conectado no futuro.
+     * 1) Tema: escuro por padrão. Se o visitante escolheu o claro antes, respeita a escolha.
+     *    Aplicado antes do Angular carregar para não "piscar".
+     * 2) dataLayer: inicializado aqui para que os eventos da aplicação fiquem na fila
+     *    até o GTM/GA4 ser conectado no futuro.
      */
     (function () {
       var theme = 'dark';
       try {
-        var saved = localStorage.getItem('ts-theme');
-        if (saved === 'light' || saved === 'dark') {
-          theme = saved;
-        } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) {
-          theme = 'light';
-        }
-      } catch (e) { /* storage bloqueado: mantém o escuro */ }
+        if (localStorage.getItem('ts-theme') === 'light') theme = 'light';
+      } catch (e) { /* armazenamento bloqueado: mantém o escuro */ }
       document.documentElement.setAttribute('data-theme', theme);
     })();
 
     window.dataLayer = window.dataLayer || [];
   </script>
+
+  <!-- Tela de carregamento (removida pela aplicação assim que estiver pronta) -->
+  <style>
+    #boot {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      display: grid;
+      place-items: center;
+      background: #0b0f14;
+      color: #e6edf3;
+      font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace;
+      transition: transform .9s cubic-bezier(.65, 0, .35, 1), visibility .9s;
+      animation: boot-failsafe 0s 8s forwards;
+    }
+    [data-theme='light'] #boot { background: #f6f8fa; color: #1f2328; }
+    #boot.done { transform: translateY(-100%); visibility: hidden; }
+    #boot .boot-inner { width: min(360px, 80vw); }
+    #boot .boot-line { font-size: 14px; white-space: nowrap; overflow: hidden; }
+    #boot .boot-line .p { color: #3fb950; }
+    #boot .boot-line .cmd { display: inline-block; vertical-align: bottom; overflow: hidden; width: 0; animation: boot-type .9s steps(17, jump-none) .15s forwards; }
+    #boot .boot-line .c { display: inline-block; width: 8px; height: 15px; margin-left: 2px; vertical-align: -2px; background: #3d8bfd; animation: boot-blink 1s steps(1) infinite; }
+    #boot .boot-bar { margin-top: 18px; height: 2px; background: rgba(127, 127, 127, .2); overflow: hidden; }
+    #boot .boot-bar span { display: block; height: 100%; width: 100%; background: #3d8bfd; transform: scaleX(0); transform-origin: left; animation: boot-load 1.6s cubic-bezier(.22, 1, .36, 1) forwards; }
+    #boot.done .boot-bar span { transform: scaleX(1); animation: none; transition: transform .3s; }
+    #boot .boot-meta { display: flex; justify-content: space-between; margin-top: 10px; font-size: 11px; opacity: .55; }
+    @keyframes boot-type { to { width: 16ch; } }
+    @keyframes boot-blink { 50% { opacity: 0; } }
+    @keyframes boot-load { to { transform: scaleX(.85); } }
+    @keyframes boot-failsafe { to { visibility: hidden; opacity: 0; } }
+    @media (prefers-reduced-motion: reduce) { #boot { display: none; } }
+  </style>
 
   <!--
     ===== GOOGLE TAG MANAGER (FUTURO) =====
@@ -56,6 +84,13 @@
   -->
 </head>
 <body>
+  <div id="boot" aria-hidden="true">
+    <div class="boot-inner">
+      <div class="boot-line"><span class="p">~$</span> <span class="cmd">toniatti --start</span><span class="c"></span></div>
+      <div class="boot-bar"><span></span></div>
+      <div class="boot-meta"><span>Toniatti Software</span><span>carregando</span></div>
+    </div>
+  </div>
   <app-root></app-root>
 </body>
 </html>

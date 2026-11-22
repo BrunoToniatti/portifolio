@@ -15,7 +15,6 @@ export const DL_EVENTS = {
   NAV_CLICK: 'nav_click',
   CTA_CLICK: 'cta_click',
   THEME_CHANGE: 'theme_change',
-  AI_AREA_SELECT: 'ai_area_select',
   AI_MODULE_TOGGLE: 'ai_module_toggle',
   SERVICE_INTEREST: 'service_interest',
   CASE_CLICK: 'case_click',

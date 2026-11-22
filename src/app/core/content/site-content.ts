@@ -1,6 +1,6 @@
 /**
  * Conteúdo do site em um só lugar.
- * Para alterar textos, serviços, módulos de IA, projetos ou perguntas frequentes,
+ * Para alterar textos, serviços, automações com IA, projetos ou perguntas frequentes,
  * edite apenas este arquivo.
  */
 import { IconName } from '../../shared/icon/icons';
@@ -18,8 +18,8 @@ export interface NavLink {
 }
 
 export const NAV_LINKS: NavLink[] = [
-  { id: 'ia', label: 'IA' },
   { id: 'servicos', label: 'Serviços' },
+  { id: 'automacao', label: 'Automação' },
   { id: 'processo', label: 'Processo' },
   { id: 'projetos', label: 'Projetos' },
   { id: 'faq', label: 'FAQ' },
@@ -33,8 +33,8 @@ export interface Service {
   title: string;
   description: string;
   features: string[];
-  aiFeature: string;
-  featured?: boolean;
+  /** Exemplo concreto de onde a IA ajuda (opcional no projeto). */
+  aiHelp: string;
 }
 
 export const SERVICES: Service[] = [
@@ -45,8 +45,7 @@ export const SERVICES: Service[] = [
     description:
       'Sites e landing pages rápidos, responsivos e pensados para converter, com a sua marca em primeiro lugar.',
     features: ['Design exclusivo e responsivo', 'Alta performance (Core Web Vitals)', 'Pronto para GA4 e GTM'],
-    aiFeature: 'Assistente virtual treinado com o conteúdo da sua empresa',
-    featured: true,
+    aiHelp: 'Chat automatizado para atender visitantes',
   },
   {
     id: 'sistema-gestao',
@@ -54,7 +53,7 @@ export const SERVICES: Service[] = [
     title: 'Sistemas de gerenciamento',
     description: 'Plataformas sob medida para organizar processos, equipes, agendas e indicadores em um só lugar.',
     features: ['Dashboards em tempo real', 'Automação de rotinas', 'Permissões por perfil'],
-    aiFeature: 'Relatórios gerados por IA em linguagem natural',
+    aiHelp: 'Relatórios gerados automaticamente',
   },
   {
     id: 'cro-seo',
@@ -63,7 +62,7 @@ export const SERVICES: Service[] = [
     description:
       'Mais visitantes e mais conversões com dados, testes A/B, SEO técnico e otimização contínua do funil.',
     features: ['Testes A/B e análise de funil', 'SEO técnico e de conteúdo', 'Mensuração com GA4'],
-    aiFeature: 'Insights de conversão e conteúdo otimizado por IA',
+    aiHelp: 'Relatórios de desempenho automáticos',
   },
   {
     id: 'crm',
@@ -71,7 +70,7 @@ export const SERVICES: Service[] = [
     title: 'Sistema de CRM',
     description: 'Gestão de clientes e vendas com pipeline visual, histórico completo e integração com WhatsApp.',
     features: ['Pipeline de vendas visual', 'Histórico unificado do cliente', 'Integração com WhatsApp e e-mail'],
-    aiFeature: 'Lead scoring e sugestão do próximo passo da venda',
+    aiHelp: 'Chat automatizado no WhatsApp',
   },
   {
     id: 'erp',
@@ -79,140 +78,45 @@ export const SERVICES: Service[] = [
     title: 'Sistema de ERP',
     description: 'Financeiro, estoque, compras e faturamento conectados, com a visão completa da operação.',
     features: ['Financeiro e fluxo de caixa', 'Controle de estoque e compras', 'Relatórios gerenciais'],
-    aiFeature: 'Previsão de demanda e de fluxo de caixa',
+    aiHelp: 'Relatórios financeiros e de estoque automáticos',
   },
   {
     id: 'consultoria',
     icon: 'compass',
     title: 'Consultoria completa',
     description:
-      'Do diagnóstico à implantação: estratégia digital, arquitetura de sistemas e adoção de IA no seu ritmo.',
-    features: ['Diagnóstico de processos', 'Roadmap de tecnologia e IA', 'Acompanhamento contínuo'],
-    aiFeature: 'Mapa de oportunidades de IA para o seu negócio',
-    featured: true,
+      'Do diagnóstico à implantação: estratégia digital, arquitetura de sistemas e escolha das ferramentas certas.',
+    features: ['Diagnóstico de processos', 'Arquitetura e roadmap técnico', 'Acompanhamento contínuo'],
+    aiHelp: 'Onde a automação realmente economiza tempo',
   },
 ];
 
-/* ---------------- IA: o diferencial ---------------- */
+/* ---------------- Automação com IA (recurso de apoio) ---------------- */
 
-export interface AiModule {
+export interface AiFeature {
   id: string;
-  name: string;
-  description: string;
-}
-
-export interface AiArea {
-  id: string;
-  label: string;
   icon: IconName;
   title: string;
   description: string;
-  modules: AiModule[];
-  demo: { question: string; answer: string };
+  points: string[];
 }
 
-export const AI_AREAS: AiArea[] = [
+export const AI_FEATURES: AiFeature[] = [
   {
-    id: 'atendimento',
-    label: 'Atendimento',
+    id: 'chat-automatizado',
     icon: 'message',
-    title: 'Atendimento inteligente 24/7',
+    title: 'Chat automatizado',
     description:
-      'Um assistente treinado com as informações da sua empresa responde clientes no site e no WhatsApp, qualifica pedidos e só chama a equipe quando realmente precisa.',
-    modules: [
-      { id: 'chat-site', name: 'Chatbot no site', description: 'Responde dúvidas com base no seu conteúdo' },
-      { id: 'ia-whatsapp', name: 'IA no WhatsApp', description: 'Atendimento e triagem automáticos' },
-      { id: 'triagem', name: 'Triagem de chamados', description: 'Classifica e prioriza solicitações' },
-    ],
-    demo: {
-      question: 'Vocês atendem aos sábados?',
-      answer: 'Sim! Aos sábados atendemos das 9h às 13h. Quer que eu já reserve um horário para você?',
-    },
+      'Atendimento no site e no WhatsApp que responde as dúvidas frequentes com base nas informações da sua empresa e passa a conversa para a equipe quando precisa.',
+    points: ['Responde 24 horas por dia', 'Usa os dados da sua empresa', 'Transfere para um atendente'],
   },
   {
-    id: 'vendas',
-    label: 'Vendas & CRM',
-    icon: 'users',
-    title: 'Vendas guiadas por dados',
+    id: 'relatorios-automaticos',
+    icon: 'file',
+    title: 'Relatórios automáticos',
     description:
-      'A IA analisa o histórico do seu CRM, pontua leads, sugere o próximo passo de cada negociação e escreve follow-ups personalizados.',
-    modules: [
-      { id: 'lead-scoring', name: 'Lead scoring', description: 'Prioriza quem tem mais chance de fechar' },
-      { id: 'follow-up', name: 'Follow-up automático', description: 'Mensagens personalizadas no momento certo' },
-      { id: 'resumo-negociacao', name: 'Resumo de negociações', description: 'Contexto completo em segundos' },
-    ],
-    demo: {
-      question: 'Quais leads devo priorizar hoje?',
-      answer: 'Encontrei 3 oportunidades quentes: duas pediram orçamento ontem e uma abriu a proposta 4 vezes. Quer que eu prepare os follow-ups?',
-    },
-  },
-  {
-    id: 'financeiro',
-    label: 'Financeiro',
-    icon: 'wallet',
-    title: 'Financeiro que se antecipa',
-    description:
-      'Previsão de fluxo de caixa, conciliação assistida e alertas de inadimplência antes que virem problema.',
-    modules: [
-      { id: 'previsao-caixa', name: 'Previsão de caixa', description: 'Projeção dos próximos 30, 60 e 90 dias' },
-      { id: 'conciliacao', name: 'Conciliação assistida', description: 'Cruza extratos e lançamentos' },
-      { id: 'inadimplencia', name: 'Alerta de inadimplência', description: 'Avisa riscos antes do vencimento' },
-    ],
-    demo: {
-      question: 'Como fica meu caixa nos próximos 30 dias?',
-      answer: 'A projeção é positiva, mas a semana 3 pede atenção: vários pagamentos relevantes vencem juntos. Sugiro antecipar duas cobranças.',
-    },
-  },
-  {
-    id: 'operacoes',
-    label: 'Estoque & ERP',
-    icon: 'boxes',
-    title: 'Operação eficiente no ERP',
-    description:
-      'Previsão de demanda, sugestão de compras e leitura automática de notas e documentos direto no seu ERP.',
-    modules: [
-      { id: 'previsao-demanda', name: 'Previsão de demanda', description: 'Antecipa o que vai faltar' },
-      { id: 'sugestao-compras', name: 'Sugestão de compras', description: 'Pedidos no volume ideal' },
-      { id: 'ocr-documentos', name: 'Leitura de documentos', description: 'Extrai dados de notas e PDFs' },
-    ],
-    demo: {
-      question: 'O que preciso comprar esta semana?',
-      answer: 'No ritmo atual de vendas, 6 itens acabam em menos de 7 dias. Já montei um rascunho de pedido para você revisar.',
-    },
-  },
-  {
-    id: 'marketing',
-    label: 'Marketing & SEO',
-    icon: 'trending-up',
-    title: 'Marketing que aprende sozinho',
-    description:
-      'Conteúdo otimizado para SEO, sugestões de testes A/B e análise de funil para aumentar conversões com CRO.',
-    modules: [
-      { id: 'conteudo-seo', name: 'Conteúdo SEO com IA', description: 'Textos otimizados para buscas' },
-      { id: 'insights-cro', name: 'Insights de CRO', description: 'Aponta onde o funil perde clientes' },
-      { id: 'personalizacao', name: 'Personalização de páginas', description: 'Conteúdo certo para cada visitante' },
-    ],
-    demo: {
-      question: 'Por que minha landing page converte pouco?',
-      answer: 'A maioria dos visitantes sai antes de chegar ao formulário. Teste um CTA acima da dobra e reduza o formulário para 3 campos.',
-    },
-  },
-  {
-    id: 'gestao',
-    label: 'Gestão & Dados',
-    icon: 'chart',
-    title: 'Decisões com os seus dados',
-    description:
-      'Pergunte em linguagem natural e receba relatórios, indicadores e resumos executivos sem depender de planilhas.',
-    modules: [
-      { id: 'relatorios-ia', name: 'Relatórios por pergunta', description: 'Pergunte e receba o relatório' },
-      { id: 'resumo-executivo', name: 'Resumo executivo', description: 'O essencial da semana, toda segunda' },
-      { id: 'anomalias', name: 'Detecção de anomalias', description: 'Alerta quando algo foge do padrão' },
-    ],
-    demo: {
-      question: 'Resuma o desempenho do mês.',
-      answer: 'O faturamento cresceu em relação ao mês anterior e o ticket médio ficou estável. Ponto de atenção: o custo de frete subiu.',
-    },
+      'Relatórios e resumos gerados a partir dos dados do seu sistema, entregues no painel ou por e-mail, sem precisar montar planilhas.',
+    points: ['Resumos diários ou semanais', 'Vendas, financeiro e estoque', 'Enviados por e-mail ou no painel'],
   },
 ];
 
@@ -232,8 +136,8 @@ export const PROCESS: ProcessStep[] = [
   },
   {
     icon: 'layers',
-    title: 'Estratégia',
-    description: 'Definimos escopo, prioridades e quais recursos de IA geram mais resultado para você.',
+    title: 'Planejamento',
+    description: 'Definimos escopo, prioridades, tecnologia e um cronograma com entregas por etapas.',
   },
   {
     icon: 'code',
@@ -241,14 +145,14 @@ export const PROCESS: ProcessStep[] = [
     description: 'Construímos em ciclos curtos, com entregas frequentes para você acompanhar tudo de perto.',
   },
   {
-    icon: 'sparkles',
-    title: 'IA aplicada',
-    description: 'Conectamos a IA aos seus dados e ao fluxo da equipe, de forma simples e segura.',
+    icon: 'check',
+    title: 'Testes e publicação',
+    description: 'Testamos cada funcionalidade, publicamos em produção e treinamos a sua equipe.',
   },
   {
-    icon: 'rocket',
-    title: 'Evolução contínua',
-    description: 'Medimos com GA4 e CRO, ajustamos e evoluímos a solução junto com o seu crescimento.',
+    icon: 'refresh',
+    title: 'Suporte e evolução',
+    description: 'Acompanhamos a solução, medimos com GA4 e CRO e evoluímos junto com o seu negócio.',
   },
 ];
 
@@ -289,7 +193,7 @@ export const PROJECTS: Project[] = [
     description: 'PWA com menu interativo, pedidos online e chatbot integrado à API da OpenAI.',
     image: 'assets/projects/lanchonete.webp',
     url: 'https://jb-lanchonete.netlify.app/',
-    tags: ['PWA', 'IA · OpenAI'],
+    tags: ['PWA', 'Chat com OpenAI'],
   },
 ];
 
@@ -300,8 +204,6 @@ export const TECH_STACK: string[] = [
   'TypeScript',
   'Python',
   'Django',
-  'OpenAI',
-  'LLMs',
   'REST APIs',
   'PWA',
   'SQL',
@@ -311,7 +213,7 @@ export const TECH_STACK: string[] = [
   'HTML5',
   'CSS3 / SCSS',
   'JavaScript',
-  'Automação',
+  'OpenAI API',
 ];
 
 /* ---------------- FAQ ---------------- */
@@ -323,14 +225,14 @@ export interface FaqItem {
 
 export const FAQ: FaqItem[] = [
   {
-    question: 'Preciso entender de inteligência artificial para usar?',
+    question: 'Como a inteligência artificial é usada nos projetos?',
     answer:
-      'Não. Você só escolhe onde quer a IA trabalhando (atendimento, vendas, financeiro etc.) e nós cuidamos de toda a parte técnica. A sua equipe usa a IA dentro das telas que já conhece.',
+      'Como ferramenta de apoio, em tarefas específicas: chat automatizado para atender clientes e geração automática de relatórios a partir dos dados do sistema. O sistema é desenvolvido sob medida, e a IA só entra onde você quiser.',
   },
   {
-    question: 'A IA funciona com o sistema que eu já tenho?',
+    question: 'Dá para adicionar chat ou relatórios automáticos no sistema que eu já tenho?',
     answer:
-      'Na maioria dos casos, sim. Avaliamos o seu sistema atual no diagnóstico e integramos a IA via API. Quando não é viável, propomos o caminho com melhor custo-benefício.',
+      'Na maioria dos casos, sim. Avaliamos o seu sistema atual no diagnóstico e fazemos a integração via API. Quando não é viável, propomos o caminho com melhor custo-benefício.',
   },
   {
     question: 'Quanto tempo leva para o projeto ficar pronto?',

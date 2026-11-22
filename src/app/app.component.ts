@@ -1,10 +1,17 @@
-import { ChangeDetectionStrategy, Component, OnInit, inject } from '@angular/core';
+import { DOCUMENT, isPlatformBrowser } from '@angular/common';
+import { AfterViewInit, ChangeDetectionStrategy, Component, OnInit, PLATFORM_ID, inject } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { DataLayerService } from './core/analytics/data-layer.service';
+import { SmoothScrollService } from './core/navigation/smooth-scroll.service';
 import { ThemeService } from './core/theme/theme.service';
 import { FooterComponent } from './layout/footer/footer.component';
 import { HeaderComponent } from './layout/header/header.component';
 import { WhatsappFloatComponent } from './layout/whatsapp-float/whatsapp-float.component';
+
+/** Tempo mínimo da tela de carregamento, para a transição não "piscar" em conexões rápidas. */
+const MIN_BOOT_MS = 1100;
+/** Tempo máximo esperando as fontes antes de liberar a página. */
+const MAX_FONT_WAIT_MS = 2500;
 
 @Component({
   selector: 'app-root',
@@ -36,9 +43,9 @@ import { WhatsappFloatComponent } from './layout/whatsapp-float/whatsapp-float.c
         top: 16px;
         z-index: 200;
         padding: 10px 16px;
-        border-radius: 10px;
+        border-radius: 8px;
         background: var(--primary);
-        color: #fff;
+        color: var(--on-primary);
         font-weight: 600;
       }
       .skip-link:not(:focus) {
@@ -52,11 +59,45 @@ import { WhatsappFloatComponent } from './layout/whatsapp-float/whatsapp-float.c
     `,
   ],
 })
-export class AppComponent implements OnInit {
+export class AppComponent implements OnInit, AfterViewInit {
+  private readonly document = inject(DOCUMENT);
+  private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
   private readonly dataLayer = inject(DataLayerService);
   private readonly theme = inject(ThemeService);
+  private readonly smoothScroll = inject(SmoothScrollService);
 
   ngOnInit(): void {
     this.dataLayer.init(this.theme.theme());
+  }
+
+  ngAfterViewInit(): void {
+    if (!this.isBrowser) return;
+    this.smoothScroll.init();
+    this.finishBoot();
+  }
+
+  /** Espera as fontes (com limite) e um tempo mínimo, então sobe a tela de carregamento. */
+  private finishBoot(): void {
+    const root = this.document.documentElement;
+    const boot = this.document.getElementById('boot');
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (!boot || reduced) {
+      boot?.remove();
+      root.classList.add('is-loaded');
+      return;
+    }
+
+    const fontsReady = this.document.fonts?.ready ?? Promise.resolve();
+    const timeout = new Promise((resolve) => setTimeout(resolve, MAX_FONT_WAIT_MS));
+
+    Promise.race([fontsReady, timeout]).then(() => {
+      const wait = Math.max(0, MIN_BOOT_MS - performance.now());
+      setTimeout(() => {
+        boot.classList.add('done');
+        root.classList.add('is-loaded');
+        setTimeout(() => boot.remove(), 1000);
+      }, wait);
+    });
   }
 }

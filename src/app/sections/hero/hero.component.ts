@@ -1,59 +1,103 @@
 import { isPlatformBrowser } from '@angular/common';
-import { ChangeDetectionStrategy, Component, OnDestroy, OnInit, PLATFORM_ID, computed, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnDestroy, OnInit, PLATFORM_ID, inject, signal } from '@angular/core';
 import { DL_EVENTS } from '../../core/analytics/analytics.events';
 import { DataLayerService } from '../../core/analytics/data-layer.service';
 import { SectionViewDirective } from '../../core/analytics/section-view.directive';
 import { NavigationStateService } from '../../core/navigation/navigation-state.service';
 import { IconComponent } from '../../shared/icon/icon.component';
-import { IconName } from '../../shared/icon/icons';
-import { RevealDirective } from '../../shared/reveal.directive';
-import { NeuralBackgroundComponent } from './neural-background.component';
+import { MagneticDirective } from '../../shared/magnetic.directive';
+import { ParallaxDirective } from '../../shared/parallax.directive';
 
-interface ConsoleScenario {
-  module: string;
-  icon: IconName;
-  question: string;
-  answer: string;
-  tags: string[];
+/** Trecho de código: [classe de cor, texto]. '' = texto normal. */
+type Token = [string, string];
+
+interface CodeLine {
+  tokens: Token[];
+  chars: number;
+  delay: number;
+  duration: number;
 }
+
+interface TerminalLine {
+  kind: 'cmd' | 'ok';
+  text: string;
+  delay: number;
+  chars: number;
+}
+
+const CHAR_MS = 17;
+const LINE_PAUSE_MS = 110;
+const START_MS = 450;
+
+const SOURCE: Token[][] = [
+  [['kw', 'import'], ['', ' { '], ['fn', 'Sistema'], ['', ' } '], ['kw', 'from'], ['str', " '@toniatti/core'"], ['', ';']],
+  [],
+  [['kw', 'const'], ['', ' projeto = '], ['kw', 'new'], ['fn', ' Sistema'], ['', '({']],
+  [['prop', '  cliente'], ['', ': '], ['str', "'Sua Empresa'"], ['', ',']],
+  [['prop', '  modulos'], ['', ': ['], ['str', "'Site'"], ['', ', '], ['str', "'CRM'"], ['', ', '], ['str', "'ERP'"], ['', '],']],
+  [['prop', '  automacoes'], ['', ': {']],
+  [['prop', '    chat'], ['', ': '], ['kw', 'true'], ['', ','], ['com', '  // atendimento com IA']],
+  [['prop', '    relatorios'], ['', ': '], ['str', "'semanal'"], ['', ','], ['com', '  // gerados com IA']],
+  [['', '  },']],
+  [['', '});']],
+  [],
+  [['kw', 'await'], ['', ' projeto.'], ['fn', 'publicar'], ['', '();']],
+];
+
+function buildCode(): { lines: CodeLine[]; end: number } {
+  let t = START_MS;
+  const lines = SOURCE.map((tokens) => {
+    const chars = tokens.reduce((n, [, text]) => n + text.length, 0);
+    const duration = Math.max(chars * CHAR_MS, 1);
+    const line: CodeLine = { tokens, chars: Math.max(chars, 1), delay: t, duration };
+    t += duration + LINE_PAUSE_MS;
+    return line;
+  });
+  return { lines, end: t };
+}
+
+function buildTerminal(start: number): TerminalLine[] {
+  const raw: Array<Pick<TerminalLine, 'kind' | 'text'>> = [
+    { kind: 'cmd', text: 'npm run build' },
+    { kind: 'ok', text: 'build concluído, 0 erros' },
+    { kind: 'cmd', text: 'npm run deploy' },
+    { kind: 'ok', text: 'publicado em produção' },
+  ];
+  let t = start + 300;
+  return raw.map((l) => {
+    const line = { ...l, delay: t, chars: l.text.length };
+    t += l.kind === 'cmd' ? l.text.length * 30 + 350 : 650;
+    return line;
+  });
+}
+
+const CODE = buildCode();
+const TERMINAL = buildTerminal(CODE.end);
+const CYCLE_MS = TERMINAL[TERMINAL.length - 1].delay + 4500;
 
 const TYPED_WORDS = [
   'sites profissionais',
   'sistemas de gestão',
-  'CRMs inteligentes',
+  'CRMs sob medida',
   'ERPs completos',
   'estratégias de CRO & SEO',
-  'consultoria com IA',
 ];
 
-const SCENARIOS: ConsoleScenario[] = [
-  {
-    module: 'CRM',
-    icon: 'users',
-    question: 'Quais clientes têm mais chance de fechar este mês?',
-    answer: 'Identifiquei 3 negociações quentes e já preparei follow-ups personalizados para enviar pelo WhatsApp.',
-    tags: ['Lead scoring', 'WhatsApp', 'Follow-up'],
-  },
-  {
-    module: 'ERP',
-    icon: 'boxes',
-    question: 'Vai faltar algum produto esta semana?',
-    answer: 'Sim, 4 itens devem acabar em até 5 dias. Gerei uma sugestão de compra com base nas vendas recentes.',
-    tags: ['Estoque', 'Previsão', 'Compras'],
-  },
-  {
-    module: 'Site',
-    icon: 'trending-up',
-    question: 'Como aumentar as conversões do meu site?',
-    answer: 'O formulário está longo no mobile. Sugiro um teste A/B com 3 campos e o CTA acima da dobra.',
-    tags: ['CRO', 'Teste A/B', 'GA4'],
-  },
+const TITLE: Array<{ text: string; accent?: boolean }> = [
+  { text: 'Desenvolvemos' },
+  { text: 'o' },
+  { text: 'software', accent: true },
+  { text: 'que' },
+  { text: 'o' },
+  { text: 'seu' },
+  { text: 'negócio' },
+  { text: 'precisa.' },
 ];
 
 @Component({
   selector: 'app-hero',
   standalone: true,
-  imports: [IconComponent, NeuralBackgroundComponent, RevealDirective, SectionViewDirective],
+  imports: [IconComponent, MagneticDirective, ParallaxDirective, SectionViewDirective],
   templateUrl: './hero.component.html',
   styleUrl: './hero.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -66,21 +110,22 @@ export class HeroComponent implements OnInit, OnDestroy {
   private timers: ReturnType<typeof setTimeout>[] = [];
   private destroyed = false;
 
-  readonly typed = signal(TYPED_WORDS[0]);
+  readonly title = TITLE.map((w, i) => ({ ...w, delay: 150 + i * 70 }));
+  readonly code = CODE.lines;
+  readonly terminal = TERMINAL;
+  readonly lastLine = CODE.lines.length - 1;
 
-  readonly scenarioIndex = signal(0);
-  readonly scenario = computed(() => SCENARIOS[this.scenarioIndex()]);
-  readonly scenarios = SCENARIOS;
-  /** 0 = pergunta, 1 = digitando, 2 = resposta, 3 = ações */
-  readonly step = signal(3);
+  /** Muda a cada ciclo para recriar o editor e reiniciar as animações em CSS. */
+  readonly cycle = signal(0);
+  readonly typed = signal(TYPED_WORDS[0]);
 
   ngOnInit(): void {
     if (!this.isBrowser) return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-    this.typeLoop(0);
-    this.step.set(0);
-    this.runScenario();
+    // Espera a tela de carregamento sair antes de começar a digitar.
+    this.later(() => this.typeLoop(0), 2600);
+    this.scheduleCycle(CYCLE_MS + 1200);
   }
 
   ngOnDestroy(): void {
@@ -92,6 +137,13 @@ export class HeroComponent implements OnInit, OnDestroy {
     event.preventDefault();
     this.nav.scrollTo(id);
     this.dataLayer.push(DL_EVENTS.CTA_CLICK, { cta_id: ctaId, cta_text: text, cta_location: 'hero' });
+  }
+
+  private scheduleCycle(ms: number): void {
+    this.later(() => {
+      this.cycle.update((c) => c + 1);
+      this.scheduleCycle(CYCLE_MS);
+    }, ms);
   }
 
   private later(fn: () => void, ms: number): void {
@@ -106,17 +158,7 @@ export class HeroComponent implements OnInit, OnDestroy {
   /** Efeito de digitação: escreve, espera, apaga e passa para a próxima palavra. */
   private typeLoop(wordIndex: number): void {
     const word = TYPED_WORDS[wordIndex];
-    let i = this.typed() === word ? word.length : 0;
-
-    const write = () => {
-      this.typed.set(word.slice(0, i));
-      if (i < word.length) {
-        i++;
-        this.later(write, 55);
-      } else {
-        this.later(erase, 2200);
-      }
-    };
+    let i = word.length;
 
     const erase = () => {
       this.typed.set(word.slice(0, i));
@@ -124,25 +166,26 @@ export class HeroComponent implements OnInit, OnDestroy {
         i--;
         this.later(erase, 28);
       } else {
-        this.later(() => this.typeLoop((wordIndex + 1) % TYPED_WORDS.length), 250);
+        const next = (wordIndex + 1) % TYPED_WORDS.length;
+        this.later(() => this.write(next), 250);
       }
     };
 
-    i === word.length ? this.later(erase, 2200) : write();
+    this.later(erase, 1800);
   }
 
-  /** Sequência do "console de IA": pergunta → digitando → resposta → ações → próximo. */
-  private runScenario(): void {
-    this.later(() => this.step.set(1), 900);
-    this.later(() => this.step.set(2), 2300);
-    this.later(() => this.step.set(3), 2900);
-    this.later(() => {
-      this.step.set(-1);
-      this.later(() => {
-        this.scenarioIndex.update((i) => (i + 1) % SCENARIOS.length);
-        this.step.set(0);
-        this.runScenario();
-      }, 450);
-    }, 7200);
+  private write(wordIndex: number): void {
+    const word = TYPED_WORDS[wordIndex];
+    let i = 0;
+    const step = () => {
+      this.typed.set(word.slice(0, i));
+      if (i < word.length) {
+        i++;
+        this.later(step, 55);
+      } else {
+        this.typeLoop(wordIndex);
+      }
+    };
+    step();
   }
 }

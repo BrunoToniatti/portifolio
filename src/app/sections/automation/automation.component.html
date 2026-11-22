@@ -1,0 +1,113 @@
+<section id="automacao" class="section automation" appSectionView="automacao" sectionName="Automação com IA">
+  <div class="container">
+    <header class="section-head" appReveal="stagger">
+      <span class="eyebrow">automação com ia</span>
+      <h2>A IA trabalha nos <span class="accent">bastidores</span></h2>
+      <p>
+        Todo sistema é desenvolvido sob medida, com código próprio. A inteligência artificial entra como apoio, em tarefas
+        repetitivas que tomam tempo da sua equipe. Hoje, os dois usos principais são estes:
+      </p>
+    </header>
+
+    <!-- 1. Chat automatizado -->
+    <div class="feature">
+      <ng-container *ngTemplateOutlet="info; context: { $implicit: chat, n: '01' }" />
+
+      <div class="demo chat-demo" appReveal="right">
+        <div class="window">
+          <div class="window-bar">
+            <span class="title"><app-icon name="message" [size]="15" /> Atendimento · Sua Empresa</span>
+            <span class="online"><i></i> online</span>
+          </div>
+          <div class="chat-body">
+            <div class="msg user" style="--at: 300ms">Qual o horário de vocês no sábado?</div>
+            <div class="typing" style="--at: 900ms; --until: 1700ms"><i></i><i></i><i></i></div>
+            <div class="msg bot" style="--at: 1700ms">Aos sábados atendemos das 9h às 13h. Quer que eu agende um horário?</div>
+            <div class="msg user" style="--at: 2700ms">Quero, às 10h.</div>
+            <div class="typing" style="--at: 3200ms; --until: 4000ms"><i></i><i></i><i></i></div>
+            <div class="msg bot" style="--at: 4000ms">Pronto! Agendado para sábado às 10h. A confirmação chega no seu WhatsApp.</div>
+            <div class="system" style="--at: 4900ms">atendimento automático · equipe notificada</div>
+          </div>
+          <div class="window-input">
+            <span>Digite sua mensagem</span>
+            <span class="send"><app-icon name="send" [size]="14" /></span>
+          </div>
+        </div>
+        <span class="example-label">exemplo de conversa</span>
+      </div>
+    </div>
+
+    <!-- 2. Relatórios automáticos -->
+    <div class="feature reverse">
+      <ng-container *ngTemplateOutlet="info; context: { $implicit: reports, n: '02' }" />
+
+      <div class="demo report-demo" appReveal="left">
+        <div class="window">
+          <div class="window-bar">
+            <span class="title"><app-icon name="file" [size]="15" /> relatorio-semanal.md</span>
+            <span class="meta">gerado às 08:00</span>
+          </div>
+          <div class="report-body">
+            <p class="r-line h" style="--at: 200ms"># Relatório semanal · Vendas</p>
+            <p class="r-line dim" style="--at: 450ms">Período: segunda a domingo</p>
+
+            <div class="kpis">
+              <div class="kpi" style="--at: 700ms"><span>Faturamento</span><strong>R$ 48,2 mil</strong><em>+12%</em></div>
+              <div class="kpi" style="--at: 850ms"><span>Pedidos</span><strong>312</strong><em>+8%</em></div>
+              <div class="kpi" style="--at: 1000ms"><span>Ticket médio</span><strong>R$ 154</strong><em>+3%</em></div>
+            </div>
+
+            <div class="chart" style="--at: 1150ms">
+              @for (b of bars; track i; let i = $index) {
+                <span class="bar" [style.--h.%]="b" [style.--i]="i"></span>
+              }
+            </div>
+
+            <p class="r-line" style="--at: 1900ms"><b>Resumo:</b> as vendas cresceram pela terceira semana seguida.</p>
+            <p class="r-line warn" style="--at: 2200ms"><b>Atenção:</b> 2 produtos devem acabar em até 5 dias.</p>
+          </div>
+        </div>
+        <span class="example-label">dados de exemplo</span>
+      </div>
+    </div>
+
+    <div class="bottom" appReveal>
+      <p>
+        <span class="mono">// também sob consulta:</span>
+        leitura de documentos, classificação de chamados e resumo de atendimentos.
+      </p>
+      <a href="#contato" class="btn btn-ghost" appMagnetic (click)="requestProposal($event)">
+        Falar sobre automações
+        <app-icon name="arrow-right" [size]="18" />
+      </a>
+    </div>
+  </div>
+</section>
+
+<ng-template #info let-f let-n="n">
+  <div class="info" appReveal="stagger">
+    <span class="num mono">{{ n }}</span>
+    <h3>
+      <span class="icon"><app-icon [name]="f.icon" [size]="20" /></span>
+      {{ f.title }}
+    </h3>
+    <p class="desc">{{ f.description }}</p>
+    <ul class="points">
+      @for (p of f.points; track p) {
+        <li><app-icon name="check" [size]="15" /> {{ p }}</li>
+      }
+    </ul>
+    <div>
+      <button
+        type="button"
+        class="toggle"
+        [class.on]="lead.hasModule(f.id)"
+        [attr.aria-pressed]="lead.hasModule(f.id)"
+        (click)="toggle(f)"
+      >
+        <span class="box"><app-icon name="check" [size]="13" /></span>
+        {{ lead.hasModule(f.id) ? 'Incluído no meu projeto' : 'Incluir no meu projeto' }}
+      </button>
+    </div>
+  </div>
+</ng-template>

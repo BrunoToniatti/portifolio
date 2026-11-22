@@ -1,12 +1,11 @@
 <section id="contato" class="section" appSectionView="contato" sectionName="Contato">
   <div class="container">
     <div class="wrap" appReveal="scale">
-      <div class="glow" aria-hidden="true"></div>
       <div class="bg-grid" aria-hidden="true"></div>
 
-      <div class="intro">
-        <span class="eyebrow"><span class="dot"></span> Vamos conversar</span>
-        <h2>Pronto para colocar a <span class="text-gradient">IA para trabalhar</span> no seu negócio?</h2>
+      <div class="intro" appReveal="stagger">
+        <span class="eyebrow">vamos conversar</span>
+        <h2>Vamos tirar o seu projeto <span class="accent">do papel?</span></h2>
         <p>
           Conte o que você precisa. Respondemos rápido com um diagnóstico inicial e os próximos passos,
           sem compromisso.
@@ -46,7 +45,7 @@
         </div>
       </div>
 
-      <div class="form-card glass">
+      <div class="form-card card">
         @if (!submitted()) {
           <form [formGroup]="form" (ngSubmit)="submit()" (focusin)="onFormFocus()" novalidate>
             <h3>Solicite uma proposta</h3>
@@ -90,25 +89,18 @@
               }
             </label>
 
-            <div class="field">
-              <span>IA para o seu negócio</span>
-              @if (lead.moduleCount() > 0) {
-                <div class="modules">
-                  @for (m of lead.modules(); track m.moduleId) {
-                    <button type="button" class="chip ai" (click)="removeModule(m.moduleId)" [attr.aria-label]="'Remover ' + m.moduleName">
-                      <app-icon name="sparkles" [size]="12" />
-                      {{ m.moduleName }}
-                      <app-icon name="x" [size]="12" />
-                    </button>
-                  }
-                </div>
-              } @else {
-                <a href="#ia" class="pick-ai" (click)="editModules($event)">
-                  <app-icon name="plus" [size]="16" />
-                  Escolher recursos de IA (opcional)
-                </a>
-              }
-            </div>
+            <fieldset class="field automations">
+              <legend>Automações com IA <small>(opcional)</small></legend>
+              <div class="checks">
+                @for (f of aiFeatures; track f.id) {
+                  <label class="check" [class.on]="lead.hasModule(f.id)">
+                    <input type="checkbox" [checked]="lead.hasModule(f.id)" (change)="toggleFeature(f.id, f.title)" />
+                    <span class="box"><app-icon name="check" [size]="12" /></span>
+                    {{ f.title }}
+                  </label>
+                }
+              </div>
+            </fieldset>
 
             <label class="field" [class.error]="invalid('message')">
               <span>Mensagem</span>

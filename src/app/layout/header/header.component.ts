@@ -16,14 +16,16 @@ import { DataLayerService } from '../../core/analytics/data-layer.service';
 import { TrackClickDirective } from '../../core/analytics/track-click.directive';
 import { NAV_LINKS } from '../../core/content/site-content';
 import { NavigationStateService } from '../../core/navigation/navigation-state.service';
+import { SmoothScrollService } from '../../core/navigation/smooth-scroll.service';
 import { ThemeService } from '../../core/theme/theme.service';
 import { IconComponent } from '../../shared/icon/icon.component';
 import { LogoComponent } from '../../shared/logo/logo.component';
+import { MagneticDirective } from '../../shared/magnetic.directive';
 
 @Component({
   selector: 'app-header',
   standalone: true,
-  imports: [IconComponent, LogoComponent, TrackClickDirective],
+  imports: [IconComponent, LogoComponent, MagneticDirective, TrackClickDirective],
   templateUrl: './header.component.html',
   styleUrl: './header.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -32,6 +34,7 @@ export class HeaderComponent implements AfterViewInit, OnDestroy {
   private readonly document = inject(DOCUMENT);
   private readonly zone = inject(NgZone);
   private readonly dataLayer = inject(DataLayerService);
+  private readonly smoothScroll = inject(SmoothScrollService);
   readonly nav = inject(NavigationStateService);
   readonly themeService = inject(ThemeService);
 
@@ -58,7 +61,9 @@ export class HeaderComponent implements AfterViewInit, OnDestroy {
   constructor() {
     // Trava a rolagem do body com o menu mobile aberto.
     effect(() => {
-      this.document.body.style.overflow = this.menuOpen() ? 'hidden' : '';
+      const open = this.menuOpen();
+      this.document.body.style.overflow = open ? 'hidden' : '';
+      open ? this.smoothScroll.stop() : this.smoothScroll.start();
     });
   }
 

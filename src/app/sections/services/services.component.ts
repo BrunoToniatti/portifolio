@@ -7,12 +7,11 @@ import { LeadIntentService } from '../../core/lead/lead-intent.service';
 import { NavigationStateService } from '../../core/navigation/navigation-state.service';
 import { IconComponent } from '../../shared/icon/icon.component';
 import { RevealDirective } from '../../shared/reveal.directive';
-import { SpotlightDirective } from '../../shared/spotlight.directive';
 
 @Component({
   selector: 'app-services',
   standalone: true,
-  imports: [IconComponent, RevealDirective, SectionViewDirective, SpotlightDirective],
+  imports: [IconComponent, RevealDirective, SectionViewDirective],
   templateUrl: './services.component.html',
   styleUrl: './services.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

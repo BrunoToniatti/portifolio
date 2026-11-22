@@ -7,11 +7,12 @@ import { LeadIntentService } from '../../core/lead/lead-intent.service';
 import { NavigationStateService } from '../../core/navigation/navigation-state.service';
 import { IconComponent } from '../../shared/icon/icon.component';
 import { LogoComponent } from '../../shared/logo/logo.component';
+import { RevealDirective } from '../../shared/reveal.directive';
 
 @Component({
   selector: 'app-footer',
   standalone: true,
-  imports: [IconComponent, LogoComponent, TrackClickDirective],
+  imports: [IconComponent, LogoComponent, RevealDirective, TrackClickDirective],
   templateUrl: './footer.component.html',
   styleUrl: './footer.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

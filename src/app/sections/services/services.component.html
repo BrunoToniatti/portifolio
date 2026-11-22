@@ -1,41 +1,43 @@
 <section id="servicos" class="section" appSectionView="servicos" sectionName="Serviços">
   <div class="container">
-    <header class="section-head" appReveal>
-      <span class="eyebrow"><span class="dot"></span> Serviços</span>
-      <h2>Tudo o que o seu negócio precisa, <span class="text-gradient">com IA integrada</span></h2>
+    <header class="section-head head" appReveal="stagger">
+      <span class="eyebrow">serviços</span>
+      <h2>O que a gente <span class="accent">desenvolve</span></h2>
       <p>
-        Do site que atrai clientes ao sistema que organiza a operação. Cada solução é desenvolvida sob medida
-        e já nasce pronta para receber inteligência artificial.
+        Do site que atrai clientes ao sistema que organiza a operação. Tudo feito sob medida, com tecnologia moderna e
+        pronto para crescer junto com o seu negócio.
       </p>
     </header>
 
     <div class="grid">
       @for (s of services; track s.id; let i = $index) {
-        <article class="card glass" [class.featured]="s.featured" appSpotlight appReveal [revealDelay]="(i % 3) * 90">
-          <div class="top">
-            <span class="icon"><app-icon [name]="s.icon" [size]="24" /></span>
-            <span class="index">0{{ i + 1 }}</span>
-          </div>
+        <div class="cell" appReveal [revealDelay]="(i % 3) * 110">
+          <article class="card service">
+            <div class="top">
+              <span class="icon"><app-icon [name]="s.icon" [size]="22" /></span>
+              <span class="index">0{{ i + 1 }}</span>
+            </div>
 
-          <h3>{{ s.title }}</h3>
-          <p class="desc">{{ s.description }}</p>
+            <h3>{{ s.title }}</h3>
+            <p class="desc">{{ s.description }}</p>
 
-          <ul class="features">
-            @for (f of s.features; track f) {
-              <li><app-icon name="check" [size]="14" /> {{ f }}</li>
-            }
-          </ul>
+            <ul class="features">
+              @for (f of s.features; track f) {
+                <li><app-icon name="check" [size]="14" /> {{ f }}</li>
+              }
+            </ul>
 
-          <div class="ai-line">
-            <app-icon name="sparkles" [size]="16" />
-            <span><b>Com IA:</b> {{ s.aiFeature }}</span>
-          </div>
+            <p class="ai-help">
+              <span class="tag">+ IA</span>
+              {{ s.aiHelp }}
+            </p>
 
-          <a href="#contato" class="link" (click)="choose($event, s)">
-            Quero este serviço
-            <app-icon name="arrow-up-right" [size]="16" />
-          </a>
-        </article>
+            <a href="#contato" class="link" (click)="choose($event, s)">
+              Quero este serviço
+              <app-icon name="arrow-right" [size]="16" />
+            </a>
+          </article>
+        </div>
       }
     </div>
   </div>

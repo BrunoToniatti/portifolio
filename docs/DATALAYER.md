@@ -18,7 +18,7 @@ Em modo de desenvolvimento (`ng serve`), cada push também aparece no console do
 ## Regras
 
 - Nomes de eventos e parâmetros em `snake_case`, no padrão do GA4.
-- **Nenhum dado pessoal** (nome, e-mail, telefone, empresa, mensagem) é enviado. O formulário envia só metadados (serviço escolhido, quantidade de módulos de IA etc.).
+- **Nenhum dado pessoal** (nome, e-mail, telefone, empresa, mensagem) é enviado. O formulário envia só metadados (serviço escolhido, quantidade de automações com IA marcadas etc.).
 - Eventos de visualização de seção são disparados apenas uma vez por carregamento da página.
 
 ## Eventos
@@ -30,10 +30,9 @@ Em modo de desenvolvimento (`ng serve`), cada push também aparece no console do
 | `section_view` | Seção aparece na tela (uma vez) | `section_id`, `section_name` |
 | `scroll_depth` | Rolagem atinge 25, 50, 75, 90 e 100% | `percent_scrolled` |
 | `nav_click` | Clique em item do menu, logo ou link do rodapé | `link_text`, `link_target`, `menu_type` (desktop/mobile/logo/footer) |
-| `cta_click` | Clique em botões de chamada | `cta_id`, `cta_text`, `cta_location`, (`ai_modules_count` no configurador de IA) |
+| `cta_click` | Clique em botões de chamada | `cta_id`, `cta_text`, `cta_location`, (`ai_modules_count` na seção de automação) |
 | `theme_change` | Troca entre tema claro e escuro | `theme`, `method` |
-| `ai_area_select` | Troca de aba no configurador de IA | `ai_area`, `ai_area_label` |
-| `ai_module_toggle` | Adiciona/remove um recurso de IA | `ai_area`, `ai_module`, `action` (add/remove), `total_selected` |
+| `ai_module_toggle` | Marca/desmarca uma automação com IA (chat ou relatórios) | `ai_module` (`chat-automatizado` / `relatorios-automaticos`), `action` (add/remove), `total_selected`, `interaction_location` (`automation_section` / `contact_form`) |
 | `service_interest` | Clique em "Quero este serviço" (cards ou rodapé) | `service_id`, `service_name`, `interaction_location` |
 | `case_click` | Clique em um projeto do portfólio (link externo) | `project_name`, `link_url`, `outbound` |
 | `faq_toggle` | Abre/fecha uma pergunta do FAQ | `faq_question`, `faq_position`, `action` (open/close) |
@@ -44,7 +43,7 @@ Em modo de desenvolvimento (`ng serve`), cada push também aparece no console do
 
 ### `cta_id` existentes
 
-`header_proposta`, `hero_primary`, `hero_secondary`, `hero_scroll`, `ai_builder_proposta`
+`header_proposta`, `hero_primary`, `hero_secondary`, `hero_scroll`, `automation_proposta`
 
 ### `interaction_location` existentes
 
@@ -59,7 +58,7 @@ Em modo de desenvolvimento (`ng serve`), cada push também aparece no console do
   lead_channel: 'whatsapp',
   service_interest: 'crm',
   ai_modules_count: 2,
-  ai_modules: ['lead-scoring', 'follow-up'],
+  ai_modules: ['chat-automatizado', 'relatorios-automaticos'],
   has_company: true,
   has_message: true
 }

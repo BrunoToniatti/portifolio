@@ -4,9 +4,8 @@ import { DL_EVENTS } from '../../core/analytics/analytics.events';
 import { DataLayerService } from '../../core/analytics/data-layer.service';
 import { SectionViewDirective } from '../../core/analytics/section-view.directive';
 import { TrackClickDirective } from '../../core/analytics/track-click.directive';
-import { CONTACT, SERVICES } from '../../core/content/site-content';
+import { AI_FEATURES, CONTACT, SERVICES } from '../../core/content/site-content';
 import { LeadIntentService } from '../../core/lead/lead-intent.service';
-import { NavigationStateService } from '../../core/navigation/navigation-state.service';
 import { IconComponent } from '../../shared/icon/icon.component';
 import { RevealDirective } from '../../shared/reveal.directive';
 
@@ -35,10 +34,10 @@ function emailOrPhone(control: AbstractControl<string>): ValidationErrors | null
 export class ContactComponent {
   private readonly fb = inject(FormBuilder);
   private readonly dataLayer = inject(DataLayerService);
-  private readonly nav = inject(NavigationStateService);
   readonly lead = inject(LeadIntentService);
 
   readonly contact = CONTACT;
+  readonly aiFeatures = AI_FEATURES;
   readonly serviceOptions = [
     ...SERVICES.map((s) => ({ id: s.id, label: s.title })),
     { id: 'nao-sei', label: 'Ainda não sei, quero uma orientação' },
@@ -75,13 +74,14 @@ export class ContactComponent {
     return control.invalid && (control.touched || control.dirty);
   }
 
-  removeModule(moduleId: string): void {
-    this.lead.removeModule(moduleId);
-  }
-
-  editModules(event: Event): void {
-    event.preventDefault();
-    this.nav.scrollTo('ia');
+  toggleFeature(moduleId: string, moduleName: string): void {
+    const added = this.lead.toggleModule({ moduleId, moduleName });
+    this.dataLayer.push(DL_EVENTS.AI_MODULE_TOGGLE, {
+      ai_module: moduleId,
+      action: added ? 'add' : 'remove',
+      total_selected: this.lead.moduleCount(),
+      interaction_location: 'contact_form',
+    });
   }
 
   submit(): void {
@@ -116,7 +116,7 @@ export class ContactComponent {
       value.company.trim() ? `*Empresa:* ${value.company.trim()}` : '',
       `*Contato:* ${value.contact.trim()}`,
       `*Interesse:* ${serviceLabel}`,
-      modules.length ? `*IA desejada:* ${modules.map((m) => `${m.moduleName} (${m.areaLabel})`).join(', ')}` : '',
+      modules.length ? `*Automações com IA:* ${modules.map((m) => m.moduleName).join(', ')}` : '',
       value.message.trim() ? `\n*Mensagem:* ${value.message.trim()}` : '',
     ].filter((line, i) => line !== '' || i === 1);
 

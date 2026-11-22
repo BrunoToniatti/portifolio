@@ -5,12 +5,11 @@ import { SectionViewDirective } from '../../core/analytics/section-view.directiv
 import { PROJECTS, Project } from '../../core/content/site-content';
 import { IconComponent } from '../../shared/icon/icon.component';
 import { RevealDirective } from '../../shared/reveal.directive';
-import { SpotlightDirective } from '../../shared/spotlight.directive';
 
 @Component({
   selector: 'app-projects',
   standalone: true,
-  imports: [IconComponent, RevealDirective, SectionViewDirective, SpotlightDirective],
+  imports: [IconComponent, RevealDirective, SectionViewDirective],
   templateUrl: './projects.component.html',
   styleUrl: './projects.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

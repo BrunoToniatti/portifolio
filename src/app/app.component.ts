@@ -1,6 +1,8 @@
 import { DOCUMENT, isPlatformBrowser } from '@angular/common';
 import { AfterViewInit, ChangeDetectionStrategy, Component, OnInit, PLATFORM_ID, inject } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { NavigationEnd, Router, RouterOutlet } from '@angular/router';
+import { toSignal } from '@angular/core/rxjs-interop';
+import { filter, map } from 'rxjs';
 import { DataLayerService } from './core/analytics/data-layer.service';
 import { SmoothScrollService } from './core/navigation/smooth-scroll.service';
 import { ThemeService } from './core/theme/theme.service';
@@ -13,6 +15,9 @@ const MIN_BOOT_MS = 1100;
 /** Tempo máximo esperando as fontes antes de liberar a página. */
 const MAX_FONT_WAIT_MS = 2500;
 
+const STANDALONE_ROUTES = ['/brutus-barbearia'];
+const isStandalone = (url: string): boolean => STANDALONE_ROUTES.some((r) => url.split(/[?#]/)[0].startsWith(r));
+
 @Component({
   selector: 'app-root',
   standalone: true,
@@ -20,12 +25,14 @@ const MAX_FONT_WAIT_MS = 2500;
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
-    <app-header />
+    @if (!standalonePage()) { <app-header /> }
     <main id="conteudo">
       <router-outlet />
     </main>
-    <app-footer />
-    <app-whatsapp-float />
+    @if (!standalonePage()) {
+      <app-footer />
+      <app-whatsapp-float />
+    }
   `,
   styles: [
     `
@@ -65,6 +72,16 @@ export class AppComponent implements OnInit, AfterViewInit {
   private readonly dataLayer = inject(DataLayerService);
   private readonly theme = inject(ThemeService);
   private readonly smoothScroll = inject(SmoothScrollService);
+  private readonly router = inject(Router);
+
+  /** Páginas de clientes (MVPs) usam layout próprio, sem header/footer/tela de carregamento da Toniatti. */
+  readonly standalonePage = toSignal(
+    this.router.events.pipe(
+      filter((e): e is NavigationEnd => e instanceof NavigationEnd),
+      map((e) => isStandalone(e.urlAfterRedirects)),
+    ),
+    { initialValue: isStandalone(this.document.location.pathname) },
+  );
 
   ngOnInit(): void {
     this.dataLayer.init(this.theme.theme());
@@ -82,7 +99,7 @@ export class AppComponent implements OnInit, AfterViewInit {
     const boot = this.document.getElementById('boot');
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    if (!boot || reduced) {
+    if (!boot || reduced || this.standalonePage()) {
       boot?.remove();
       root.classList.add('is-loaded');
       return;

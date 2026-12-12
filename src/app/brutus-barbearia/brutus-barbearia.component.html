@@ -1,0 +1,188 @@
+<div class="brutus">
+  <header class="bar">
+    <div class="wrap bar-in">
+      <a class="logo" href="#topo" aria-label="Brutus Barbearia">
+        <span class="logo-mark">B</span>
+        <span class="logo-text">{{ b.name }}<small>Barbearia</small></span>
+      </a>
+      <nav class="nav" [class.open]="menuOpen()" aria-label="Principal">
+        <a href="#servicos" (click)="menuOpen.set(false)">Serviços</a>
+        <a href="#sobre" (click)="menuOpen.set(false)">Sobre</a>
+        <a href="#equipe" (click)="menuOpen.set(false)">Equipe</a>
+        <a href="#galeria" (click)="menuOpen.set(false)">Galeria</a>
+        <a href="#contato" (click)="menuOpen.set(false)">Contato</a>
+        <a class="cta cta-sm nav-cta" href="#agendar" (click)="menuOpen.set(false)">Agendar</a>
+      </nav>
+      <button class="burger" type="button" (click)="menuOpen.set(!menuOpen())"
+        [attr.aria-expanded]="menuOpen()" aria-label="Abrir menu">
+        <span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <section class="hero" id="topo">
+    <div class="wrap hero-in">
+      <p class="kicker">Barbearia clássica</p>
+      <h1>{{ b.tagline }}</h1>
+      <p class="lead">{{ b.heroText }}</p>
+      <div class="actions">
+        <a class="cta" href="#agendar">Agendar horário</a>
+        <a class="cta cta-ghost" href="#servicos">Ver serviços e preços</a>
+      </div>
+      <ul class="stats">
+        @for (s of b.stats; track s.label) {
+          <li><strong>{{ s.value }}</strong><span>{{ s.label }}</span></li>
+        }
+      </ul>
+    </div>
+    <div class="hero-pole" aria-hidden="true"></div>
+  </section>
+
+  <section class="sec" id="servicos">
+    <div class="wrap">
+      <p class="kicker">Serviços</p>
+      <h2>O que a gente faz</h2>
+      <div class="grid services">
+        @for (s of b.services; track s.id) {
+          <article class="svc" [class.featured]="s.featured">
+            @if (s.featured) { <span class="tag">Mais pedido</span> }
+            <h3>{{ s.name }}</h3>
+            <p>{{ s.desc }}</p>
+            <div class="svc-foot">
+              <span class="price">{{ brl(s.price) }}</span>
+              <span class="time">{{ s.time }}</span>
+            </div>
+            <button class="link" type="button" (click)="escolherServico(s.id)">Agendar este serviço →</button>
+          </article>
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="sec alt" id="sobre">
+    <div class="wrap about">
+      <div>
+        <p class="kicker">Sobre</p>
+        <h2>{{ b.about.title }}</h2>
+        @for (p of b.about.paragraphs; track p) { <p class="lead">{{ p }}</p> }
+        <ul class="points">
+          @for (p of b.about.points; track p) { <li>{{ p }}</li> }
+        </ul>
+      </div>
+      <div class="about-art" role="img" aria-label="Espaço reservado para foto da barbearia">
+        <span>Foto da barbearia</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="equipe">
+    <div class="wrap">
+      <p class="kicker">Equipe</p>
+      <h2>Quem cuida de você</h2>
+      <div class="grid team">
+        @for (m of b.barbers; track m.name) {
+          <article class="member">
+            <div class="avatar" aria-hidden="true">{{ m.name.charAt(0) }}</div>
+            <h3>{{ m.name }}</h3>
+            <p class="role">{{ m.role }}</p>
+            <p>{{ m.spec }}</p>
+          </article>
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="sec alt" id="galeria">
+    <div class="wrap">
+      <p class="kicker">Galeria</p>
+      <h2>Trabalhos recentes</h2>
+      <div class="gallery">
+        @for (g of b.gallery; track g; let i = $index) {
+          <figure [attr.data-i]="i % 3"><figcaption>{{ g }}</figcaption></figure>
+        }
+      </div>
+      <p class="note">Imagens ilustrativas. As fotos reais do cliente entram aqui.</p>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <p class="kicker">Depoimentos</p>
+      <h2>Quem já sentou na cadeira</h2>
+      <div class="grid reviews">
+        @for (r of b.reviews; track r.name) {
+          <blockquote class="review">
+            <div class="stars" aria-label="5 estrelas">★★★★★</div>
+            <p>“{{ r.text }}”</p>
+            <footer>{{ r.name }}</footer>
+          </blockquote>
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="sec alt" id="agendar">
+    <div class="wrap book">
+      <div>
+        <p class="kicker">Agendamento</p>
+        <h2>Marque seu horário</h2>
+        <p class="lead">Preencha e a gente abre o WhatsApp com a mensagem pronta. É só enviar e aguardar a confirmação.</p>
+      </div>
+      <form class="form" (submit)="agendar($event)" novalidate>
+        <label>
+          Seu nome
+          <input type="text" name="nome" autocomplete="name" [ngModel]="nome()" (ngModelChange)="nome.set($event)"
+            [class.err]="nomeInvalido()" placeholder="Como podemos te chamar?" />
+          @if (nomeInvalido()) { <em class="msg">Informe seu nome.</em> }
+        </label>
+        <label>
+          Serviço
+          <select name="servico" [ngModel]="servico()" (ngModelChange)="servico.set($event)">
+            @for (s of b.services; track s.id) {
+              <option [value]="s.id">{{ s.name }} - {{ brl(s.price) }}</option>
+            }
+          </select>
+        </label>
+        <div class="row">
+          <label>
+            Barbeiro
+            <select name="barbeiro" [ngModel]="barbeiro()" (ngModelChange)="barbeiro.set($event)">
+              <option value="">Tanto faz</option>
+              @for (m of b.barbers; track m.name) { <option [value]="m.name">{{ m.name }}</option> }
+            </select>
+          </label>
+          <label>
+            Dia preferido
+            <input type="date" name="data" [ngModel]="data()" (ngModelChange)="data.set($event)" />
+          </label>
+        </div>
+        <button class="cta" type="submit">Enviar pelo WhatsApp</button>
+      </form>
+    </div>
+  </section>
+
+  <footer class="foot" id="contato">
+    <div class="wrap foot-in">
+      <div>
+        <a class="logo" href="#topo"><span class="logo-mark">B</span><span class="logo-text">{{ b.name }}<small>Barbearia</small></span></a>
+        <p class="note">{{ b.address }}<br />{{ b.city }}</p>
+      </div>
+      <div>
+        <h3>Horários</h3>
+        <ul class="hours">
+          @for (h of b.hours; track h.day) { <li><span>{{ h.day }}</span><strong>{{ h.time }}</strong></li> }
+        </ul>
+      </div>
+      <div>
+        <h3>Contato</h3>
+        <p class="note">
+          <a [href]="whatsappHref()" target="_blank" rel="noopener">WhatsApp {{ b.phoneLabel }}</a><br />
+          {{ b.instagram }}
+        </p>
+      </div>
+    </div>
+    <p class="copy wrap">© {{ b.fullName }}. Todos os direitos reservados.</p>
+  </footer>
+
+  <a class="wa" [href]="whatsappHref()" target="_blank" rel="noopener" aria-label="Chamar no WhatsApp">WhatsApp</a>
+</div>

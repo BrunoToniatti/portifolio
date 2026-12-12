@@ -1,0 +1,98 @@
+// Menu do celular e barra fixa de agendamento.
+@use 'tokens' as *;
+
+// ---------- Menu do celular (abre em círculo a partir do botão) ----------
+.bb-menu {
+  position: fixed;
+  inset: 0;
+  z-index: 55;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 32px;
+  padding: calc(var(--head) + 48px) var(--pad) calc(28px + env(safe-area-inset-bottom));
+  background: var(--black);
+  clip-path: circle(0 at calc(100% - var(--pad) - 22px) 32px);
+  visibility: hidden;
+  transition: clip-path .75s $ease-io, visibility 0s .75s;
+
+  &::after { content: ''; position: absolute; inset: 0; z-index: -1; background-image: $grain-dark; opacity: .05; }
+
+  &.is-open {
+    clip-path: circle(150% at calc(100% - var(--pad) - 22px) 32px);
+    visibility: visible;
+    transition: clip-path .75s $ease-io, visibility 0s;
+  }
+
+  nav { display: flex; flex-direction: column; }
+
+  nav a,
+  .bb-menu-foot {
+    opacity: 0;
+    translate: 0 26px;
+    transition: opacity .4s $ease, translate .5s $ease;
+  }
+  &.is-open nav a,
+  &.is-open .bb-menu-foot {
+    opacity: 1;
+    translate: 0 0;
+    transition: opacity .6s $ease var(--d), translate .7s $ease var(--d);
+  }
+
+  nav a {
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+    padding: 4px 0;
+    font: 400 clamp(46px, 13vw, 68px) / 1.02 var(--f-title);
+    letter-spacing: .02em;
+
+    .n { color: var(--gold); font: 500 12px var(--f-body); letter-spacing: .1em; }
+  }
+
+  @include lg { display: none; }
+}
+
+.bb-menu-social {
+  display: flex;
+  gap: 18px;
+  margin-top: 18px;
+  color: rgba(255, 255, 255, .78);
+  font-size: 14px;
+
+  a { display: inline-flex; align-items: center; gap: 8px; }
+}
+
+// ---------- Barra fixa de agendamento (só celular) ----------
+.bb-dock {
+  position: fixed;
+  left: 12px;
+  right: 12px;
+  bottom: calc(12px + env(safe-area-inset-bottom));
+  z-index: 50;
+  translate: 0 160%;
+  transition: translate .6s $ease;
+
+  &.is-on { translate: 0 0; }
+
+  @include lg { display: none; }
+}
+
+.bb-dock-in {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 10px 10px 16px;
+  background: rgba(13, 13, 13, .92);
+  border: 1px solid var(--line-dark);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 18px 40px -12px rgba(0, 0, 0, .85);
+}
+
+.bb-dock-r {
+  color: var(--gold);
+  font: 400 24px / 1 var(--f-title);
+
+  small { display: block; margin-top: 2px; color: var(--gray); font: 500 11px var(--f-body); }
+}

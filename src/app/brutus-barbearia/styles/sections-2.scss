@@ -1,0 +1,449 @@
+// Avaliações, comodidades, horários/mapa, presentes e rodapé.
+@use 'tokens' as *;
+
+// ---------- Avaliações ----------
+.bb-reviews {
+  display: grid;
+  gap: 40px;
+
+  @include lg { grid-template-columns: .85fr 1.15fr; align-items: start; gap: 64px; }
+}
+
+.bb-score {
+  padding: 30px 24px;
+  background: var(--black);
+  color: var(--white);
+  outline: 1px solid rgba(201, 162, 75, .55);
+  outline-offset: -8px;
+  box-shadow: 10px 10px 0 var(--red);
+
+  @include lg { padding: 40px 36px; }
+}
+
+.bb-score-n {
+  color: var(--gold);
+  font: 400 128px / .82 var(--f-title);
+  font-variant-numeric: tabular-nums;
+}
+
+.bb-stars {
+  position: relative;
+  display: inline-block;
+  margin-top: 10px;
+  font: 26px / 1 system-ui, sans-serif;
+  letter-spacing: 4px;
+
+  .bg { color: rgba(255, 255, 255, .18); }
+
+  .fg {
+    position: absolute;
+    inset: 0;
+    width: 0;
+    overflow: hidden;
+    color: var(--gold);
+    white-space: nowrap;
+    transition: width 1.8s $ease .35s;
+  }
+
+  .bb-in & .fg { width: var(--pct); }
+}
+
+.bb-score-total { margin: 8px 0 24px; color: rgba(255, 255, 255, .72); font-size: 14px; }
+
+.bb-bars {
+  display: grid;
+  gap: 9px;
+
+  li {
+    display: grid;
+    grid-template-columns: 28px 1fr 34px;
+    align-items: center;
+    gap: 10px;
+    color: rgba(255, 255, 255, .78);
+    font-size: 13px;
+  }
+
+  .tr { height: 8px; overflow: hidden; background: rgba(255, 255, 255, .1); }
+
+  .fl {
+    display: block;
+    width: 0;
+    height: 100%;
+    background: var(--gold);
+    transition: width 1.5s $ease var(--d);
+  }
+  .bb-in & .fl { width: max(var(--w), 3px); }
+
+  .ct { text-align: right; font-variant-numeric: tabular-nums; }
+}
+
+.bb-quote {
+  position: relative;
+  margin-top: 26px;
+  padding: 40px 26px 26px;
+  border: 2px solid var(--black);
+  background: var(--white);
+  box-shadow: 8px 8px 0 var(--black);
+
+  @include lg { margin-top: 0; padding: 52px 40px 34px; }
+
+  .mk {
+    position: absolute;
+    top: -40px;
+    left: 18px;
+    color: var(--red);
+    font: 700 120px / 1 var(--f-serif);
+  }
+
+  p { font: italic 500 clamp(30px, 8vw, 46px) / 1.12 var(--f-serif); }
+
+  footer {
+    display: flex;
+    flex-direction: column;
+    margin-top: 22px;
+
+    b { font: 400 26px / 1 var(--f-title); letter-spacing: .04em; }
+    span { margin-top: 4px; color: var(--ink-soft); font-size: 13px; }
+  }
+}
+
+.bb-recent {
+  margin-top: 30px;
+
+  p { margin-bottom: 12px; color: var(--ink-soft); font-size: 14px; }
+  ul { display: flex; flex-wrap: wrap; gap: 8px; }
+
+  li {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border: 1px solid var(--line-light);
+    font-size: 14px;
+    font-weight: 600;
+
+    span { color: var(--red); font: 11px system-ui, sans-serif; letter-spacing: 1px; }
+  }
+}
+
+.bb-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 26px;
+  padding-bottom: 2px;
+  border-bottom: 2px solid currentColor;
+  color: var(--red);
+  font-weight: 600;
+
+  .bb-icon { transition: translate .3s $ease; }
+  @include hover { .bb-icon { translate: 5px 0; } }
+}
+
+// ---------- Comodidades (ícones se "desenham" ao aparecer) ----------
+.bb-amen {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+
+  @include lg { grid-template-columns: repeat(4, 1fr); gap: 20px; }
+
+  li {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+    padding: 22px 18px;
+    border: 1px solid var(--line-dark);
+    background: var(--graphite);
+    font: 400 23px / 1.05 var(--f-title);
+    letter-spacing: .03em;
+
+    @include lg { padding: 34px 26px; font-size: 27px; }
+    @include hover { border-color: var(--gold); transform: translateY(-6px); }
+  }
+
+  .ico {
+    display: grid;
+    place-items: center;
+    width: 58px;
+    height: 58px;
+    border: 1px solid rgba(201, 162, 75, .6);
+    border-radius: 50%;
+    color: var(--gold);
+
+    .bb-icon { width: 28px; height: 28px; }
+  }
+
+  path {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    transition: stroke-dashoffset 1.6s $ease calc(var(--d, 0ms) + 250ms);
+  }
+  .bb-in path { stroke-dashoffset: 0; }
+}
+
+// ---------- Horários e mapa ----------
+.bb-local {
+  display: grid;
+  gap: 48px;
+
+  @include lg { grid-template-columns: 1fr 1.05fr; align-items: center; gap: 72px; }
+}
+
+.bb-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 22px;
+  padding: 8px 14px;
+  border: 2px solid var(--black);
+  font-size: 14px;
+  font-weight: 600;
+
+  i {
+    position: relative;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--red);
+
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background: inherit;
+      animation: bb-ping 1.8s $ease infinite;
+    }
+  }
+  &.is-open i { background: var(--green); }
+}
+
+.bb-hours {
+  border-top: 2px solid var(--black);
+
+  li {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 16px;
+    padding: 14px 4px;
+    border-bottom: 1px solid var(--line-light);
+    font-size: 15px;
+    transition: padding .4s $ease;
+
+    b { font: 400 23px / 1 var(--f-title); letter-spacing: .04em; }
+
+    &.is-today {
+      padding-inline: 14px;
+      background: var(--black);
+      color: var(--white);
+
+      b { color: var(--gold); }
+      span::after {
+        content: ' · hoje';
+        color: var(--gold);
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: .12em;
+        text-transform: uppercase;
+      }
+    }
+  }
+}
+
+.bb-addr {
+  display: flex;
+  gap: 12px;
+  margin-top: 26px;
+  font-size: 16px;
+  font-style: normal;
+  line-height: 1.5;
+
+  .bb-icon { width: 26px; height: 26px; margin-top: 1px; color: var(--red); }
+}
+
+.bb-local-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 30px;
+
+  @include md { flex-direction: row; }
+}
+
+.bb-map {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  border: 2px solid var(--black);
+  background: #e6e6e6;
+  box-shadow: 10px 10px 0 var(--black);
+
+  @include md { aspect-ratio: 16 / 11; }
+  @include lg { aspect-ratio: 4 / 5; }
+
+  iframe {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    filter: grayscale(1) contrast(1.08);
+  }
+}
+
+// Fica atrás do iframe: aparece enquanto o mapa carrega ou se ele não carregar.
+.bb-map-fallback {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 10px;
+  background: repeating-linear-gradient(45deg, #ededed 0 16px, #e4e4e4 16px 32px);
+  color: var(--ink-soft);
+  font-size: 13px;
+
+  .bb-icon { width: 40px; height: 40px; color: var(--red); }
+}
+
+.bb-map iframe { position: relative; z-index: 1; }
+
+.bb-map-tag {
+  z-index: 2;
+  position: absolute;
+  left: 14px;
+  bottom: 14px;
+  padding: 7px 12px 5px;
+  background: var(--red);
+  color: var(--white);
+  font: 400 19px / 1 var(--f-title);
+  letter-spacing: .06em;
+  pointer-events: none;
+}
+
+// ---------- Presentes, pacotes e redes ----------
+.bb-extra-grid {
+  display: grid;
+  gap: 16px;
+
+  @include md { grid-template-columns: 1fr 1fr; gap: 22px; }
+}
+
+.bb-extra {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 32px 26px;
+  overflow: hidden;
+  isolation: isolate;
+  border: 2px solid var(--gold);
+
+  // Fundo vermelho que sobe no hover.
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--red);
+    transform: translateY(101%);
+    transition: transform .6s $ease;
+  }
+
+  > .bb-icon { width: 44px; height: 44px; color: var(--gold); transition: color .3s; }
+  h3 { font: 400 42px / 1 var(--f-title); letter-spacing: .02em; }
+  p { color: rgba(255, 255, 255, .74); }
+
+  .go {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 10px;
+    font-weight: 600;
+
+    .bb-icon { transition: translate .3s $ease; }
+  }
+
+  @include hover {
+    border-color: var(--red);
+    &::before { transform: none; }
+    > .bb-icon { color: var(--white); }
+    p { color: var(--white); }
+    .go .bb-icon { translate: 5px 0; }
+  }
+}
+
+.bb-social {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 44px;
+
+  p {
+    width: 100%;
+    font: 400 28px var(--f-title);
+    letter-spacing: .03em;
+
+    @include md { width: auto; margin-right: 12px; }
+  }
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 18px;
+    border: 1px solid var(--line-dark);
+    font-weight: 600;
+    transition: background-color .3s, color .3s, border-color .3s;
+
+    .bb-icon { width: 20px; height: 20px; }
+    @include hover { background: var(--white); border-color: var(--white); color: var(--black); }
+  }
+}
+
+// ---------- Rodapé ----------
+.bb-foot {
+  position: relative;
+  padding: 64px 0 calc(116px + env(safe-area-inset-bottom));
+  border-top: 4px solid var(--red);
+  background: var(--graphite);
+
+  @include lg { padding-bottom: 44px; }
+
+  h4 { margin-bottom: 12px; color: var(--gold); font: 400 20px var(--f-title); letter-spacing: .14em; }
+  p, li { color: rgba(255, 255, 255, .74); font-size: 15px; }
+  ul { display: grid; gap: 6px; }
+  a { @include hover { color: var(--white); text-decoration: underline; } }
+}
+
+.bb-foot-top {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 44px;
+
+  .bb-foot-name { color: var(--white); font: 400 32px / 1 var(--f-title); letter-spacing: .04em; }
+  .bb-foot-slogan { margin-top: 4px; color: var(--gold); font: italic 500 16px var(--f-serif); }
+}
+
+.bb-foot-grid {
+  display: grid;
+  gap: 32px;
+
+  @include md { grid-template-columns: repeat(3, 1fr); }
+}
+
+.bb-foot-hours li { display: flex; justify-content: space-between; gap: 12px; max-width: 290px; }
+
+.bb-foot-notice {
+  display: grid;
+  gap: 8px;
+  margin-top: 48px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line-dark);
+
+  p { color: var(--gray); font-size: 13px; }
+  strong { color: var(--white); }
+}

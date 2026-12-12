@@ -1,188 +1,411 @@
-<div class="brutus">
-  <header class="bar">
-    <div class="wrap bar-in">
-      <a class="logo" href="#topo" aria-label="Brutus Barbearia">
-        <span class="logo-mark">B</span>
-        <span class="logo-text">{{ b.name }}<small>Barbearia</small></span>
+<div class="bb" [class.is-ready]="ready()" [class.menu-open]="menuOpen()">
+  <div class="bb-progress" #progress aria-hidden="true"></div>
+
+  <!-- ===== Tela de abertura ===== -->
+  @if (intro() !== 'off') {
+    <div class="bb-intro" [class.is-out]="intro() === 'out'" (click)="sairDaIntro()" aria-hidden="true">
+      <div class="bb-intro-half top"></div>
+      <div class="bb-intro-half bot"></div>
+      <div class="bb-intro-line"></div>
+      <div class="bb-intro-core">
+        <svg class="bb-intro-ring" viewBox="0 0 100 100">
+          <circle cx="50" cy="50" r="47" pathLength="1" />
+          <circle cx="50" cy="50" r="42" pathLength="1" />
+        </svg>
+        <div class="bb-intro-word">
+          @for (l of letras; track $index) {
+            <span [style.--d]="$index * 70 + 250 + 'ms'">{{ l }}</span>
+          }
+        </div>
+        <p class="bb-intro-sub">Barbearia Portugal</p>
+      </div>
+    </div>
+  }
+
+  <!-- ===== Selo obrigatório ===== -->
+  <p class="bb-notice">
+    <span aria-hidden="true">✦&nbsp;</span>Proposta de redesign, não oficial. Desenvolvido por&nbsp;<strong>{{ n.credito }}</strong><span aria-hidden="true">&nbsp;✦</span>
+  </p>
+
+  <!-- ===== Cabeçalho ===== -->
+  <header class="bb-head" [class.is-scrolled]="scrolled()">
+    <div class="bb-wrap bb-head-in">
+      <a class="bb-brand" href="#inicio" (click)="irPara($event, 'inicio')" aria-label="Brutus Barbearia Portugal, voltar ao início">
+        <bb-emblem size="sm" />
+        <span class="bb-brand-txt"><b>Brutus</b><small>Barbearia Portugal</small></span>
       </a>
-      <nav class="nav" [class.open]="menuOpen()" aria-label="Principal">
-        <a href="#servicos" (click)="menuOpen.set(false)">Serviços</a>
-        <a href="#sobre" (click)="menuOpen.set(false)">Sobre</a>
-        <a href="#equipe" (click)="menuOpen.set(false)">Equipe</a>
-        <a href="#galeria" (click)="menuOpen.set(false)">Galeria</a>
-        <a href="#contato" (click)="menuOpen.set(false)">Contato</a>
-        <a class="cta cta-sm nav-cta" href="#agendar" (click)="menuOpen.set(false)">Agendar</a>
+      <nav class="bb-nav" aria-label="Seções">
+        @for (l of links; track l.id) {
+          <a [href]="'#' + l.id" (click)="irPara($event, l.id)">{{ l.label }}</a>
+        }
       </nav>
-      <button class="burger" type="button" (click)="menuOpen.set(!menuOpen())"
-        [attr.aria-expanded]="menuOpen()" aria-label="Abrir menu">
-        <span></span><span></span>
+      <a class="bb-cta bb-cta-sm" [href]="booksy" target="_blank" rel="noopener">Agendar</a>
+      <button class="bb-burger" type="button" (click)="toggleMenu()" [attr.aria-expanded]="menuOpen()"
+        aria-controls="bb-menu" [attr.aria-label]="menuOpen() ? 'Fechar menu' : 'Abrir menu'">
+        <span></span><span></span><span></span>
       </button>
     </div>
   </header>
 
-  <section class="hero" id="topo">
-    <div class="wrap hero-in">
-      <p class="kicker">Barbearia clássica</p>
-      <h1>{{ b.tagline }}</h1>
-      <p class="lead">{{ b.heroText }}</p>
-      <div class="actions">
-        <a class="cta" href="#agendar">Agendar horário</a>
-        <a class="cta cta-ghost" href="#servicos">Ver serviços e preços</a>
+  <!-- ===== Menu do celular ===== -->
+  <div class="bb-menu" id="bb-menu" [class.is-open]="menuOpen()" [attr.inert]="menuOpen() ? null : ''">
+    <nav aria-label="Menu">
+      @for (l of links; track l.id; let i = $index) {
+        <a [href]="'#' + l.id" (click)="irPara($event, l.id)" [style.--d]="i * 60 + 180 + 'ms'">
+          <span class="n">0{{ i + 1 }}</span>{{ l.label }}
+        </a>
+      }
+    </nav>
+    <div class="bb-menu-foot" [style.--d]="links.length * 60 + 240 + 'ms'">
+      <a class="bb-cta bb-cta-block" [href]="booksy" target="_blank" rel="noopener"><bb-icon name="calendar" />Agendar no Booksy</a>
+      <div class="bb-menu-social">
+        <a [href]="n.instagram" target="_blank" rel="noopener"><bb-icon name="instagram" />Instagram</a>
+        <a [href]="n.facebook" target="_blank" rel="noopener"><bb-icon name="facebook" />Facebook</a>
       </div>
-      <ul class="stats">
-        @for (s of b.stats; track s.label) {
-          <li><strong>{{ s.value }}</strong><span>{{ s.label }}</span></li>
+    </div>
+  </div>
+
+  <!-- ===== Hero ===== -->
+  <section class="bb-hero" id="inicio" #hero>
+    <div class="bb-hero-bg" aria-hidden="true"><span class="bb-hero-ghost">Brutus</span></div>
+    <div class="bb-hero-pole" aria-hidden="true"></div>
+
+    <div class="bb-wrap bb-hero-grid">
+      <div class="bb-hero-copy">
+        <a class="bb-chip h-in" style="--d: 0ms" [href]="booksy" target="_blank" rel="noopener">
+          <bb-icon name="star" /> <b>{{ av.nota }}</b> · {{ av.total }} avaliações no Booksy
+        </a>
+
+        <h1 class="bb-hero-title">
+          <span class="bb-sr">Brutus Barbearia Portugal</span>
+          <span class="bb-hero-word" aria-hidden="true">
+            @for (l of letras; track $index) {
+              <span class="ch" [style.--d]="$index * 60 + 100 + 'ms'">{{ l }}</span>
+            }
+          </span>
+          <span class="bb-hero-sub h-in" style="--d: 520ms" aria-hidden="true">Barbearia Portugal</span>
+        </h1>
+
+        <p class="bb-hero-slogan h-in" style="--d: 640ms"><span>“</span>{{ n.slogan }}<span>”</span></p>
+
+        <div class="bb-hero-actions h-in" style="--d: 780ms">
+          <a class="bb-cta bb-cta--shine" [href]="booksy" target="_blank" rel="noopener">
+            <bb-icon name="calendar" />Agendar no Booksy
+          </a>
+          <a class="bb-ghost" href="#servicos" (click)="irPara($event, 'servicos')">Ver serviços e valores</a>
+        </div>
+
+        <p class="bb-hero-loc h-in" style="--d: 900ms">
+          <bb-icon name="pin" /> {{ n.endereco.rua }} · {{ n.endereco.cidade }}, {{ n.endereco.uf }}
+        </p>
+      </div>
+
+      <div class="bb-hero-art h-in" style="--d: 200ms" aria-hidden="true">
+        <div class="bb-ring">
+          @for (c of anel; track $index) {
+            <span [style.transform]="'rotate(' + $index * anelPasso + 'deg)'">{{ c }}</span>
+          }
+        </div>
+        <bb-emblem size="lg" />
+      </div>
+    </div>
+
+    <a class="bb-scroll" href="#servicos" (click)="irPara($event, 'servicos')" aria-label="Ir para os serviços"><span></span></a>
+  </section>
+
+  <!-- ===== Faixa animada ===== -->
+  <div class="bb-marquee" aria-hidden="true">
+    <div class="bb-marquee-track">
+      @for (rep of [0, 1]; track rep) {
+        @for (s of servicos; track s.nome) {
+          <span>{{ s.nome }}</span><i>✦</i>
+        }
+      }
+    </div>
+  </div>
+
+  <!-- ===== Serviços ===== -->
+  <section class="bb-sec bb-paper" id="servicos">
+    <div class="bb-wrap">
+      <header class="bb-sec-head">
+        <p class="bb-kicker" bbReveal>Serviços e valores</p>
+        <h2 class="bb-h2 bb-mask" bbReveal><span>Tabela da casa</span></h2>
+        <p class="bb-lead" bbReveal style="--d: 120ms">Os mais pedidos em destaque e a tabela completa, com valor e duração de cada serviço.</p>
+      </header>
+
+      <div class="bb-feat">
+        @for (s of populares; track s.nome; let i = $index) {
+          <article class="bb-feat-card" bbReveal [style.--d]="i * 120 + 'ms'">
+            <span class="bb-tag">Mais pedido</span>
+            <bb-icon class="bb-feat-ico" [name]="iconeDoServico(s)" />
+            <h3>{{ s.nome }}</h3>
+            <p class="bb-price"><small>R$</small>{{ s.preco }}<sup>,00</sup></p>
+            <p class="bb-dur"><bb-icon name="clock" /> {{ duracao(s.duracaoMin) }}</p>
+            <a class="bb-cta bb-cta-block" [href]="booksy" target="_blank" rel="noopener">Agendar</a>
+          </article>
+        }
+      </div>
+      <p class="bb-swipe" aria-hidden="true">Arraste para o lado <bb-icon name="arrow-right" /></p>
+
+      <h3 class="bb-list-title" bbReveal>Todos os serviços</h3>
+      <ul class="bb-list">
+        @for (s of servicos; track s.nome; let i = $index) {
+          <li bbReveal [style.--d]="(i % 2) * 90 + 'ms'">
+            <div class="bb-list-row">
+              <span class="nm">{{ s.nome }}</span>
+              <span class="dots"></span>
+              <span class="pr">@if (s.aPartirDe) {<small>a partir de</small>}R$ {{ s.preco }},00</span>
+            </div>
+            <span class="du">{{ duracao(s.duracaoMin) }}@if (s.popular) { · <em>mais pedido</em>}</span>
+          </li>
         }
       </ul>
-    </div>
-    <div class="hero-pole" aria-hidden="true"></div>
-  </section>
 
-  <section class="sec" id="servicos">
-    <div class="wrap">
-      <p class="kicker">Serviços</p>
-      <h2>O que a gente faz</h2>
-      <div class="grid services">
-        @for (s of b.services; track s.id) {
-          <article class="svc" [class.featured]="s.featured">
-            @if (s.featured) { <span class="tag">Mais pedido</span> }
-            <h3>{{ s.name }}</h3>
-            <p>{{ s.desc }}</p>
-            <div class="svc-foot">
-              <span class="price">{{ brl(s.price) }}</span>
-              <span class="time">{{ s.time }}</span>
-            </div>
-            <button class="link" type="button" (click)="escolherServico(s.id)">Agendar este serviço →</button>
-          </article>
-        }
-      </div>
-    </div>
-  </section>
-
-  <section class="sec alt" id="sobre">
-    <div class="wrap about">
-      <div>
-        <p class="kicker">Sobre</p>
-        <h2>{{ b.about.title }}</h2>
-        @for (p of b.about.paragraphs; track p) { <p class="lead">{{ p }}</p> }
-        <ul class="points">
-          @for (p of b.about.points; track p) { <li>{{ p }}</li> }
-        </ul>
-      </div>
-      <div class="about-art" role="img" aria-label="Espaço reservado para foto da barbearia">
-        <span>Foto da barbearia</span>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec" id="equipe">
-    <div class="wrap">
-      <p class="kicker">Equipe</p>
-      <h2>Quem cuida de você</h2>
-      <div class="grid team">
-        @for (m of b.barbers; track m.name) {
-          <article class="member">
-            <div class="avatar" aria-hidden="true">{{ m.name.charAt(0) }}</div>
-            <h3>{{ m.name }}</h3>
-            <p class="role">{{ m.role }}</p>
-            <p>{{ m.spec }}</p>
-          </article>
-        }
-      </div>
-    </div>
-  </section>
-
-  <section class="sec alt" id="galeria">
-    <div class="wrap">
-      <p class="kicker">Galeria</p>
-      <h2>Trabalhos recentes</h2>
-      <div class="gallery">
-        @for (g of b.gallery; track g; let i = $index) {
-          <figure [attr.data-i]="i % 3"><figcaption>{{ g }}</figcaption></figure>
-        }
-      </div>
-      <p class="note">Imagens ilustrativas. As fotos reais do cliente entram aqui.</p>
-    </div>
-  </section>
-
-  <section class="sec">
-    <div class="wrap">
-      <p class="kicker">Depoimentos</p>
-      <h2>Quem já sentou na cadeira</h2>
-      <div class="grid reviews">
-        @for (r of b.reviews; track r.name) {
-          <blockquote class="review">
-            <div class="stars" aria-label="5 estrelas">★★★★★</div>
-            <p>“{{ r.text }}”</p>
-            <footer>{{ r.name }}</footer>
-          </blockquote>
-        }
-      </div>
-    </div>
-  </section>
-
-  <section class="sec alt" id="agendar">
-    <div class="wrap book">
-      <div>
-        <p class="kicker">Agendamento</p>
-        <h2>Marque seu horário</h2>
-        <p class="lead">Preencha e a gente abre o WhatsApp com a mensagem pronta. É só enviar e aguardar a confirmação.</p>
-      </div>
-      <form class="form" (submit)="agendar($event)" novalidate>
-        <label>
-          Seu nome
-          <input type="text" name="nome" autocomplete="name" [ngModel]="nome()" (ngModelChange)="nome.set($event)"
-            [class.err]="nomeInvalido()" placeholder="Como podemos te chamar?" />
-          @if (nomeInvalido()) { <em class="msg">Informe seu nome.</em> }
-        </label>
-        <label>
-          Serviço
-          <select name="servico" [ngModel]="servico()" (ngModelChange)="servico.set($event)">
-            @for (s of b.services; track s.id) {
-              <option [value]="s.id">{{ s.name }} - {{ brl(s.price) }}</option>
-            }
-          </select>
-        </label>
-        <div class="row">
-          <label>
-            Barbeiro
-            <select name="barbeiro" [ngModel]="barbeiro()" (ngModelChange)="barbeiro.set($event)">
-              <option value="">Tanto faz</option>
-              @for (m of b.barbers; track m.name) { <option [value]="m.name">{{ m.name }}</option> }
-            </select>
-          </label>
-          <label>
-            Dia preferido
-            <input type="date" name="data" [ngModel]="data()" (ngModelChange)="data.set($event)" />
-          </label>
-        </div>
-        <button class="cta" type="submit">Enviar pelo WhatsApp</button>
-      </form>
-    </div>
-  </section>
-
-  <footer class="foot" id="contato">
-    <div class="wrap foot-in">
-      <div>
-        <a class="logo" href="#topo"><span class="logo-mark">B</span><span class="logo-text">{{ b.name }}<small>Barbearia</small></span></a>
-        <p class="note">{{ b.address }}<br />{{ b.city }}</p>
-      </div>
-      <div>
-        <h3>Horários</h3>
-        <ul class="hours">
-          @for (h of b.hours; track h.day) { <li><span>{{ h.day }}</span><strong>{{ h.time }}</strong></li> }
-        </ul>
-      </div>
-      <div>
-        <h3>Contato</h3>
-        <p class="note">
-          <a [href]="whatsappHref()" target="_blank" rel="noopener">WhatsApp {{ b.phoneLabel }}</a><br />
-          {{ b.instagram }}
+      <div class="bb-sec-foot" bbReveal>
+        <a class="bb-cta" [href]="booksy" target="_blank" rel="noopener">Ver horários no Booksy <bb-icon name="arrow-right" /></a>
+        <p class="bb-fine">
+          Também há cartões presente e pacotes no Booksy. Valores da página pública da barbearia em {{ n.coletadoEm }}; confirme no agendamento.
         </p>
       </div>
     </div>
-    <p class="copy wrap">© {{ b.fullName }}. Todos os direitos reservados.</p>
+  </section>
+
+  <!-- ===== Sobre + equipe ===== -->
+  <section class="bb-sec bb-dark" id="sobre">
+    <div class="bb-wrap bb-about">
+      <div>
+        <p class="bb-kicker" bbReveal>Sobre nós</p>
+        <h2 class="bb-quote-h bb-mask" bbReveal><span>Profissão passada</span><span>de pai pra filho</span></h2>
+        <p class="bb-lead" bbReveal style="--d: 160ms">
+          Na Brutus, o ofício de barbeiro é herança de família. Tradição de tesoura e navalha, com o cuidado de quem aprendeu em casa.
+        </p>
+        <ul class="bb-selos">
+          @for (s of selos; track s; let i = $index) {
+            <li bbReveal [style.--d]="i * 100 + 200 + 'ms'">
+              <bb-icon name="award" />
+              <span><small>Selo Booksy</small>{{ s }}</span>
+            </li>
+          }
+        </ul>
+      </div>
+
+      <figure class="bb-photo" bbReveal style="--d: 150ms">
+        <div class="bb-photo-in">
+          <bb-icon name="scissors" />
+          <span>Foto da barbearia</span>
+          <small>Aguardando autorização da barbearia</small>
+        </div>
+      </figure>
+    </div>
+
+    <div class="bb-wrap">
+      <div class="bb-divider" bbReveal aria-hidden="true">
+        <span class="ln"></span><bb-icon name="razor" /><i>✦</i><bb-icon name="scissors" /><span class="ln"></span>
+      </div>
+
+      <h3 class="bb-h3" bbReveal>A equipe</h3>
+      <ul class="bb-team">
+        @for (m of equipe; track m; let i = $index) {
+          <li class="bb-member" bbReveal [style.--d]="i * 110 + 'ms'">
+            <span class="bb-mono" aria-hidden="true">{{ iniciais(m) }}</span>
+            <div>
+              <h4>{{ m }}</h4>
+              <a [href]="booksy" target="_blank" rel="noopener">Agendar no Booksy →</a>
+            </div>
+          </li>
+        }
+      </ul>
+      <p class="bb-fine bb-fine--dark" bbReveal>As fotos da equipe entram quando a barbearia autorizar.</p>
+    </div>
+  </section>
+
+  <!-- ===== Avaliações ===== -->
+  <section class="bb-sec bb-paper" id="avaliacoes">
+    <div class="bb-wrap">
+      <header class="bb-sec-head">
+        <p class="bb-kicker" bbReveal>Avaliações</p>
+        <h2 class="bb-h2 bb-mask" bbReveal><span>Quem senta, aprova</span></h2>
+      </header>
+
+      <div class="bb-reviews">
+        <div class="bb-score" bbReveal [style.--pct]="estrelasPct">
+          <p class="bb-score-n"><span [bbCountUp]="av.nota" [decimals]="1">{{ av.nota }}</span></p>
+          <div class="bb-stars" role="img" aria-label="Nota 4.8 de 5">
+            <span class="bg">★★★★★</span><span class="fg">★★★★★</span>
+          </div>
+          <p class="bb-score-total">{{ av.total }} avaliações no Booksy</p>
+          <ul class="bb-bars">
+            @for (d of av.distribuicao; track d.estrelas; let i = $index) {
+              <li [style.--w]="pctAvaliacao(d.qtd)" [style.--d]="i * 90 + 300 + 'ms'">
+                <span>{{ d.estrelas }}★</span>
+                <span class="tr"><span class="fl"></span></span>
+                <span class="ct">{{ d.qtd }}</span>
+              </li>
+            }
+          </ul>
+        </div>
+
+        <div>
+          <blockquote class="bb-quote" bbReveal style="--d: 120ms">
+            <span class="mk" aria-hidden="true">“</span>
+            <p>{{ av.depoimento.texto }}</p>
+            <footer>
+              <b>{{ av.depoimento.autor }}</b>
+              <span>{{ av.depoimento.detalhe }} · {{ av.depoimento.data }}</span>
+            </footer>
+          </blockquote>
+
+          <div class="bb-recent" bbReveal style="--d: 200ms">
+            <p>Outras avaliações recentes, só com nota:</p>
+            <ul>
+              @for (nome of av.recentesSoNota; track nome) {
+                <li>{{ nome }} <span aria-label="5 estrelas">★★★★★</span></li>
+              }
+            </ul>
+          </div>
+
+          <a class="bb-link" [href]="booksy" target="_blank" rel="noopener">Ver todas as avaliações no Booksy <bb-icon name="arrow-right" /></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Comodidades ===== -->
+  <section class="bb-sec bb-dark" id="comodidades">
+    <div class="bb-wrap">
+      <header class="bb-sec-head">
+        <p class="bb-kicker" bbReveal>Comodidades</p>
+        <h2 class="bb-h2 bb-mask" bbReveal><span>Fique à vontade</span></h2>
+      </header>
+      <ul class="bb-amen">
+        @for (c of comodidades; track c.nome; let i = $index) {
+          <li bbReveal [style.--d]="i * 100 + 'ms'">
+            <span class="ico"><bb-icon [name]="c.icone" /></span>
+            <span>{{ c.nome }}</span>
+          </li>
+        }
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===== Horários e endereço ===== -->
+  <section class="bb-sec bb-paper" id="local">
+    <div class="bb-wrap bb-local">
+      <div>
+        <header class="bb-sec-head">
+          <p class="bb-kicker" bbReveal>Horários e endereço</p>
+          <h2 class="bb-h2 bb-mask" bbReveal><span>Passe na Brutus</span></h2>
+        </header>
+
+        <div bbReveal>
+          <p class="bb-status" [class.is-open]="status.aberto"><i></i>{{ status.texto }}</p>
+        </div>
+
+        <ul class="bb-hours" bbReveal style="--d: 100ms">
+          @for (h of horarios; track h.label) {
+            <li [class.is-today]="h.dias.includes(hoje)"><span>{{ h.label }}</span><b>{{ h.texto }}</b></li>
+          }
+        </ul>
+
+        <address class="bb-addr" bbReveal style="--d: 180ms">
+          <bb-icon name="pin" />
+          <span>{{ n.endereco.rua }}<br />{{ n.endereco.cep }} · {{ n.endereco.cidade }}, {{ n.endereco.uf }}</span>
+        </address>
+
+        <div class="bb-local-actions" bbReveal style="--d: 240ms">
+          <a class="bb-cta" [href]="comoChegar" target="_blank" rel="noopener"><bb-icon name="navigation" />Como chegar</a>
+          <a class="bb-ghost bb-ghost--ink" [href]="booksy" target="_blank" rel="noopener">Agendar no Booksy</a>
+        </div>
+      </div>
+
+      <div class="bb-map" bbReveal style="--d: 150ms">
+        <div class="bb-map-fallback" aria-hidden="true"><bb-icon name="pin" />Carregando mapa…</div>
+        <iframe [src]="mapa" title="Mapa com a localização da Brutus Barbearia Portugal" loading="lazy" referrerpolicy="no-referrer"></iframe>
+        <span class="bb-map-tag">Av. Portugal, 1545</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Presentes, pacotes e redes ===== -->
+  <section class="bb-sec bb-dark" id="presentes">
+    <div class="bb-wrap">
+      <header class="bb-sec-head">
+        <p class="bb-kicker" bbReveal>Presentes e pacotes</p>
+        <h2 class="bb-h2 bb-mask" bbReveal><span>Leve a Brutus para alguém</span></h2>
+      </header>
+
+      <div class="bb-extra-grid">
+        <a class="bb-extra" bbReveal [href]="booksy" target="_blank" rel="noopener">
+          <bb-icon name="gift" />
+          <h3>Cartões presente</h3>
+          <p>Disponíveis na página da barbearia no Booksy.</p>
+          <span class="go">Ver no Booksy <bb-icon name="arrow-right" /></span>
+        </a>
+        <a class="bb-extra" bbReveal style="--d: 120ms" [href]="booksy" target="_blank" rel="noopener">
+          <bb-icon name="layers" />
+          <h3>Pacotes</h3>
+          <p>Serviços em quantidade, também pelo Booksy.</p>
+          <span class="go">Ver no Booksy <bb-icon name="arrow-right" /></span>
+        </a>
+      </div>
+
+      <div class="bb-social" bbReveal>
+        <p>Siga a Brutus</p>
+        <a [href]="n.instagram" target="_blank" rel="noopener"><bb-icon name="instagram" />Instagram</a>
+        <a [href]="n.facebook" target="_blank" rel="noopener"><bb-icon name="facebook" />Facebook</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Rodapé ===== -->
+  <footer class="bb-foot">
+    <div class="bb-wrap">
+      <div class="bb-foot-top">
+        <bb-emblem size="md" />
+        <div>
+          <p class="bb-foot-name">{{ n.nome }}</p>
+          <p class="bb-foot-slogan">{{ n.slogan }}</p>
+        </div>
+      </div>
+
+      <div class="bb-foot-grid">
+        <div>
+          <h4>Endereço</h4>
+          <p>{{ n.endereco.rua }}<br />{{ n.endereco.cep }} · {{ n.endereco.cidade }}, {{ n.endereco.uf }}</p>
+        </div>
+        <div>
+          <h4>Horários</h4>
+          <ul class="bb-foot-hours">
+            @for (h of horarios; track h.label) {
+              <li><span>{{ h.label }}</span><span>{{ h.texto }}</span></li>
+            }
+          </ul>
+        </div>
+        <div>
+          <h4>Contato</h4>
+          <ul>
+            <li><a [href]="n.instagram" target="_blank" rel="noopener">Instagram</a></li>
+            <li><a [href]="n.facebook" target="_blank" rel="noopener">Facebook</a></li>
+            <li><a [href]="booksy" target="_blank" rel="noopener">Agendamento no Booksy</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="bb-foot-notice">
+        <p><strong>Proposta de redesign, não oficial.</strong> Desenvolvido por {{ n.credito }}.</p>
+        <p>
+          Dados da página pública da barbearia no Booksy, coletados em {{ n.coletadoEm }}. Logo e fotos são ilustrativos,
+          até a barbearia enviar o material oficial. Este site sai do ar imediatamente se a barbearia pedir.
+        </p>
+      </div>
+    </div>
   </footer>
 
-  <a class="wa" [href]="whatsappHref()" target="_blank" rel="noopener" aria-label="Chamar no WhatsApp">WhatsApp</a>
+  <!-- ===== Barra de agendamento (celular) ===== -->
+  <div class="bb-dock" [class.is-on]="dock() && !menuOpen()">
+    <div class="bb-dock-in">
+      <span class="bb-dock-r">★ {{ av.nota }}<small>{{ av.total }} avaliações</small></span>
+      <a class="bb-cta bb-cta-sm" [href]="booksy" target="_blank" rel="noopener">Agendar no Booksy</a>
+    </div>
+  </div>
 </div>

@@ -1,0 +1,319 @@
+// Serviços, divisor ornamental, sobre e equipe.
+@use 'tokens' as *;
+
+// ---------- Destaques (arrastar no celular, grade no desktop) ----------
+.bb-feat {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(250px, 80%);
+  gap: 16px;
+  margin: 0 calc(var(--pad) * -1);
+  padding: 16px var(--pad) 26px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--pad);
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar { display: none; }
+
+  @include md { grid-auto-columns: minmax(260px, 44%); }
+
+  @include lg {
+    grid-auto-flow: row;
+    grid-template-columns: repeat(3, 1fr);
+    margin: 0;
+    padding: 16px 0 0;
+    overflow: visible;
+  }
+}
+
+.bb-swipe {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: var(--ink-soft);
+  font-size: 12px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+
+  .bb-icon { animation: bb-nudge 1.6s $ease infinite; }
+
+  @include lg { display: none; }
+}
+@keyframes bb-nudge { 50% { translate: 6px 0; } }
+
+.bb-feat-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 30px 24px 24px;
+  scroll-snap-align: start;
+  background: var(--black);
+  color: var(--white);
+  outline: 1px solid rgba(201, 162, 75, .55);
+  outline-offset: -8px;
+
+  @include hover { transform: translateY(-8px); box-shadow: 10px 10px 0 var(--red); }
+
+  h3 { margin-top: 14px; font: 400 36px / 1 var(--f-title); letter-spacing: .02em; }
+}
+
+.bb-feat-ico { width: 42px; height: 42px; color: var(--gold); }
+
+.bb-tag {
+  position: absolute;
+  top: -12px;
+  right: 18px;
+  padding: 5px 12px 3px;
+  background: var(--red);
+  color: var(--white);
+  font: 400 16px / 1 var(--f-title);
+  letter-spacing: .08em;
+  rotate: 3deg;
+}
+
+.bb-price {
+  margin-top: 10px;
+  color: var(--gold);
+  font: 400 70px / .9 var(--f-title);
+
+  small, sup { font-size: .38em; vertical-align: .95em; }
+  small { margin-right: 4px; }
+}
+
+.bb-dur {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 20px;
+  color: var(--gray);
+  font-size: 14px;
+}
+
+// ---------- Tabela completa, estilo cardápio ----------
+.bb-list-title {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 64px 0 6px;
+  font: 400 34px var(--f-title);
+  letter-spacing: .02em;
+
+  &::after { content: ''; flex: 1; height: 2px; background: var(--black); }
+}
+
+.bb-list {
+  display: grid;
+
+  @include lg { grid-template-columns: 1fr 1fr; column-gap: 64px; }
+
+  li { padding: 16px 0; border-bottom: 1px solid var(--line-light); }
+
+  .du {
+    color: var(--ink-soft);
+    font-size: 13px;
+
+    em { color: var(--red); font-style: normal; font-weight: 600; }
+  }
+
+  li:hover .nm { color: var(--red); }
+}
+
+.bb-list-row {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+
+  .nm { flex: 0 1 auto; font: 600 16px / 1.3 var(--f-body); transition: color .25s; }
+  .dots { flex: 1; min-width: 18px; border-bottom: 2px dotted rgba(13, 13, 13, .3); translate: 0 -4px; }
+
+  .pr {
+    flex: none;
+    color: var(--red);
+    font: 400 25px / 1 var(--f-title);
+    letter-spacing: .02em;
+    text-align: right;
+
+    small {
+      display: block;
+      color: var(--ink-soft);
+      font: 600 10px var(--f-body);
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+  }
+}
+
+.bb-sec-foot {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 6px;
+  margin-top: 44px;
+
+  @include md { align-items: flex-start; }
+  .bb-fine { max-width: 62ch; }
+}
+
+// ---------- Divisor ornamental ----------
+.bb-divider {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 80px 0 56px;
+  color: var(--gold);
+
+  .ln {
+    flex: 1;
+    height: 1px;
+    background: currentColor;
+    opacity: .55;
+    scale: 0 1;
+    transition: scale 1.4s $ease .15s;
+
+    &:first-child { transform-origin: right; }
+    &:last-child { transform-origin: left; }
+  }
+  &.bb-in .ln { scale: 1 1; }
+
+  .bb-icon { width: 28px; height: 28px; }
+  i { font-size: 12px; font-style: normal; }
+}
+
+// ---------- Sobre ----------
+.bb-about {
+  display: grid;
+  gap: 56px;
+
+  @include lg { grid-template-columns: 1.1fr .9fr; align-items: center; gap: 88px; }
+}
+
+.bb-quote-h {
+  font: italic 500 clamp(42px, 11.5vw, 82px) / 1.02 var(--f-serif);
+
+  span:nth-child(2) { color: var(--gold); }
+}
+
+.bb-selos {
+  display: grid;
+  gap: 10px;
+  margin-top: 32px;
+
+  @include md { grid-template-columns: repeat(3, 1fr); }
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 14px;
+    border: 1px solid var(--line-dark);
+    font: 400 21px / 1.05 var(--f-title);
+    letter-spacing: .03em;
+
+    @include hover { border-color: var(--gold); }
+  }
+
+  .bb-icon { width: 28px; height: 28px; color: var(--gold); }
+
+  small {
+    display: block;
+    margin-bottom: 2px;
+    color: var(--gray);
+    font: 600 10px var(--f-body);
+    letter-spacing: .2em;
+    text-transform: uppercase;
+  }
+}
+
+.bb-photo {
+  position: relative;
+  width: min(100%, 440px);
+  aspect-ratio: 4 / 5;
+  margin: 0 auto;
+  padding: 10px;
+  border: 2px solid var(--gold);
+  rotate: 2deg;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: -14px 14px 14px -14px;
+    z-index: -1;
+    border: 1px solid rgba(255, 255, 255, .2);
+  }
+
+  @include hover { rotate: 0deg; }
+}
+
+.bb-photo-in {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 8px;
+  height: 100%;
+  padding: 20px;
+  background: repeating-linear-gradient(45deg, #151515 0 16px, #1c1c1c 16px 32px);
+  color: var(--gray);
+  text-align: center;
+
+  .bb-icon { width: 52px; height: 52px; color: var(--gold); }
+  span { color: var(--white); font: 400 28px var(--f-title); letter-spacing: .06em; }
+  small { font-size: 12px; }
+}
+
+// ---------- Equipe ----------
+.bb-h3 { margin-bottom: 26px; font: 400 44px var(--f-title); letter-spacing: .02em; }
+
+.bb-team {
+  display: grid;
+  gap: 12px;
+
+  @include md { grid-template-columns: repeat(3, 1fr); gap: 20px; }
+}
+
+.bb-member {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 16px;
+  border: 1px solid var(--line-dark);
+  background: var(--graphite);
+
+  @include md { flex-direction: column; padding: 36px 20px 28px; text-align: center; }
+
+  @include hover {
+    border-color: var(--gold);
+    transform: translateY(-6px);
+    .bb-mono { rotate: -10deg; background: var(--gold); color: var(--black); }
+  }
+
+  h4 { font: 400 30px / 1 var(--f-title); letter-spacing: .03em; }
+
+  a {
+    display: inline-block;
+    margin-top: 6px;
+    color: var(--gold);
+    font-size: 13px;
+    font-weight: 600;
+
+    @include hover { text-decoration: underline; }
+  }
+}
+
+.bb-mono {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border: 2px solid var(--gold);
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 4px var(--graphite), inset 0 0 0 5px rgba(201, 162, 75, .5);
+  color: var(--gold);
+  font: 400 28px var(--f-title);
+  transition: rotate .5s $ease, background-color .3s, color .3s;
+
+  @include md { width: 108px; height: 108px; font-size: 46px; }
+}

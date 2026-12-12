@@ -1,0 +1,411 @@
+// Tela de abertura, hero, emblema provisório e faixa animada.
+@use 'tokens' as *;
+
+// ---------- Tela de abertura ----------
+.bb-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.bb-intro-half {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 50.5%;
+  background: var(--black);
+  transition: translate 1s $ease-io;
+
+  &.top { top: 0; }
+  &.bot { bottom: 0; }
+
+  .is-out &.top { translate: 0 -100%; }
+  .is-out &.bot { translate: 0 100%; }
+}
+
+// Linha de poste de barbearia que "corta" a tela ao meio antes de abrir.
+.bb-intro-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(50% - 2px);
+  z-index: 1;
+  height: 4px;
+  background: repeating-linear-gradient(90deg, var(--red) 0 22px, var(--white) 22px 44px);
+  scale: 0 1;
+  animation: bb-grow 1.3s $ease-io .35s forwards;
+  transition: opacity .3s;
+
+  .is-out & { opacity: 0; }
+}
+
+.bb-intro-core {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: min(72vw, 320px);
+  aspect-ratio: 1;
+  transition: opacity .4s, scale .7s $ease-io;
+
+  .is-out & { opacity: 0; scale: .86; }
+}
+
+.bb-intro-ring {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  rotate: -90deg;
+
+  circle {
+    fill: none;
+    stroke: var(--gold);
+    stroke-width: .7;
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation: bb-draw 1.4s $ease forwards;
+  }
+  circle + circle { stroke: rgba(255, 255, 255, .35); stroke-width: .4; animation-delay: .2s; }
+}
+
+.bb-intro-word {
+  display: flex;
+  overflow: hidden;
+  padding: 0 .04em;
+  font: 400 clamp(68px, 21vw, 124px) / .9 var(--f-title);
+  letter-spacing: .04em;
+  background: var(--black);
+
+  span { translate: 0 110%; animation: bb-rise .9s $ease var(--d) forwards; }
+}
+
+.bb-intro-sub {
+  position: absolute;
+  bottom: 20%;
+  color: var(--gold);
+  font: 400 clamp(12px, 3.6vw, 16px) var(--f-vintage);
+  letter-spacing: .1em;
+  opacity: 0;
+  animation: bb-fade .7s ease .9s forwards;
+}
+
+// ---------- Hero ----------
+.bb-hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: calc(100svh - var(--head) - 34px);
+  padding: 14px 0 88px;
+  overflow: hidden;
+  background:
+    radial-gradient(110% 55% at 50% 0%, rgba(200, 16, 46, .2), transparent 62%),
+    var(--black);
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: $grain-dark;
+    opacity: .06;
+    pointer-events: none;
+  }
+
+  @include lg { padding: 40px 0 110px; }
+}
+
+.bb-hero-bg { position: absolute; inset: 0; pointer-events: none; }
+
+// "BRUTUS" gigante, só o contorno, com parallax.
+.bb-hero-ghost {
+  position: absolute;
+  left: 50%;
+  top: 54%;
+  color: transparent;
+  font: 400 52vw / .8 var(--f-title);
+  text-transform: uppercase;
+  white-space: nowrap;
+  -webkit-text-stroke: 1px rgba(255, 255, 255, .06);
+  translate: -50% calc(-50% + var(--sy, 0) * .3px);
+
+  @include lg { font-size: 34vw; }
+}
+
+// Poste de barbearia girando (desktop).
+.bb-hero-pole {
+  display: none;
+
+  @include lg {
+    position: absolute;
+    right: 3.2vw;
+    top: 16%;
+    bottom: 16%;
+    z-index: 1;
+    display: block;
+    width: 22px;
+    border: 2px solid var(--gold);
+    border-radius: 12px;
+    background: repeating-linear-gradient(-45deg, var(--red) 0 14px, var(--white) 14px 28px, var(--black) 28px 42px, var(--white) 42px 56px);
+    background-size: 100% 79.2px;
+    animation: bb-pole 1.8s linear infinite;
+    box-shadow: 0 0 40px rgba(200, 16, 46, .35);
+  }
+}
+@keyframes bb-pole { to { background-position: 0 79.2px; } }
+
+.bb-hero-grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: 18px;
+  text-align: center;
+
+  @include lg {
+    grid-template-columns: 1.1fr .9fr;
+    align-items: center;
+    gap: 40px;
+    text-align: left;
+  }
+}
+
+.bb-hero-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  translate: 0 calc(var(--sy, 0) * .12px);
+
+  @include lg { align-items: flex-start; }
+}
+
+// Entrada do hero: dispara quando a cortina abre (.is-ready).
+.bb-hero .h-in {
+  opacity: 0;
+  translate: 0 26px;
+  transition: opacity .9s $ease var(--d, 0ms), translate 1s $ease var(--d, 0ms);
+
+  .is-ready & { opacity: 1; translate: 0 0; }
+}
+
+.bb-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border: 1px solid rgba(201, 162, 75, .45);
+  background: rgba(13, 13, 13, .5);
+  color: rgba(255, 255, 255, .86);
+  font-size: 13px;
+
+  .bb-hero &.h-in {
+    transition: background-color .3s, border-color .3s, opacity .9s $ease var(--d, 0ms), translate 1s $ease var(--d, 0ms);
+  }
+
+  .bb-icon { color: var(--gold); width: 16px; height: 16px; }
+  b { color: var(--gold); font-weight: 700; }
+
+  @include hover { background: rgba(201, 162, 75, .14); border-color: var(--gold); }
+}
+
+.bb-hero-title { margin-top: 12px; }
+
+.bb-hero-word {
+  display: flex;
+  justify-content: center;
+  overflow: hidden;
+  padding: 0 .1em .08em 0;
+  font: 400 clamp(100px, 31vw, 236px) / .8 var(--f-title);
+  letter-spacing: .02em;
+  text-shadow: .045em .045em 0 var(--red);
+
+  .ch {
+    display: inline-block;
+    translate: 0 110%;
+    transition: translate 1.2s $ease var(--d);
+  }
+  .is-ready & .ch { translate: 0 0; }
+
+  @include lg { justify-content: flex-start; }
+}
+
+.bb-hero-sub {
+  display: block;
+  margin-top: 6px;
+  color: var(--gold);
+  font: 400 clamp(18px, 5.4vw, 32px) / 1.1 var(--f-vintage);
+  letter-spacing: .06em;
+}
+
+.bb-hero-slogan {
+  max-width: 22ch;
+  margin-top: 16px;
+  color: rgba(255, 255, 255, .92);
+  font: italic 500 clamp(20px, 5.4vw, 34px) / 1.25 var(--f-serif);
+
+  span { color: var(--gold); }
+
+  @include lg { max-width: 30ch; }
+}
+
+.bb-hero-actions {
+  display: flex;
+  flex-direction: column;
+  align-self: stretch;
+  gap: 12px;
+  margin-top: 22px;
+
+  @include md { flex-direction: row; align-self: auto; justify-content: center; }
+}
+
+.bb-hero-loc {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 22px;
+  color: var(--gray);
+  font-size: 13px;
+
+  .bb-icon { color: var(--red); }
+}
+
+// Emblema com o slogan girando em volta.
+.bb-hero-art {
+  position: relative;
+  order: -1;
+  display: grid;
+  place-items: center;
+  width: min(38vw, 230px);
+  aspect-ratio: 1;
+  margin: 0 auto;
+
+  @include md { width: min(56vw, 300px); }
+  translate: 0 calc(var(--sy, 0) * -.1px);
+
+  @include lg { order: 0; width: min(40vw, 470px); margin: 0 0 0 auto; }
+}
+
+.bb-ring {
+  position: absolute;
+  inset: 0;
+  color: var(--gold);
+  font: 400 clamp(9px, 2.5vw, 19px) / 1 var(--f-title);
+  letter-spacing: 0;
+  text-transform: uppercase;
+  animation: bb-spin 32s linear infinite;
+
+  span {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    width: 1em;
+    height: 50%;
+    margin-left: -.5em;
+    text-align: center;
+    transform-origin: 50% 100%;
+  }
+}
+
+.bb-scroll {
+  position: absolute;
+  left: 50%;
+  bottom: 26px;
+  z-index: 1;
+  display: grid;
+  place-items: start center;
+  width: 26px;
+  height: 42px;
+  margin-left: -13px;
+  padding-top: 8px;
+  border: 2px solid rgba(255, 255, 255, .35);
+  border-radius: 14px;
+
+  span { width: 3px; height: 8px; border-radius: 2px; background: var(--gold); animation: bb-bob 1.8s $ease infinite; }
+}
+
+// ---------- Emblema provisório ----------
+.bb-emb {
+  position: relative;
+  display: inline-grid;
+  flex: none;
+  place-content: center;
+  justify-items: center;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--graphite) 0 55%, var(--black) 100%);
+  color: var(--white);
+  container-type: inline-size;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.bb-emb-ring {
+  position: absolute;
+  inset: 5%;
+  border: 2px solid var(--gold);
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 4px var(--black),
+    0 0 0 5px rgba(255, 255, 255, .28),
+    inset 0 0 0 4px var(--black),
+    inset 0 0 0 5px rgba(201, 162, 75, .5);
+}
+
+.bb-emb-top { position: relative; font: 400 25cqw var(--f-title); letter-spacing: .04em; }
+.bb-emb-bot { position: relative; margin-top: 3cqw; color: var(--gold); font: 400 9cqw var(--f-title); letter-spacing: .32em; padding-left: .32em; }
+
+.bb-emb-tools {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 4cqw;
+  margin-top: 2cqw;
+  color: var(--gold);
+
+  .bb-icon { width: 13cqw; height: 13cqw; }
+  .bb-icon svg { stroke-width: 1.4; }
+  i { font-size: 5cqw; font-style: normal; }
+}
+
+.bb-emb--lg { width: 64%; box-shadow: 0 30px 80px -20px rgba(0, 0, 0, .9); }
+.bb-emb--md { width: 92px; }
+
+.bb-emb--sm {
+  width: 40px;
+
+  .bb-emb-ring { inset: 3px; border-width: 1px; box-shadow: none; }
+}
+.bb-emb-b { position: relative; color: var(--gold); font: 400 22px var(--f-title); }
+
+// ---------- Faixa animada ----------
+.bb-marquee {
+  position: relative;
+  z-index: 3;
+  width: calc(100% + 40px);
+  margin: -22px -20px -8px;
+  padding: 14px 0;
+  overflow: hidden;
+  background: var(--red);
+  color: var(--white);
+  rotate: -2deg;
+  box-shadow: 0 14px 30px -12px rgba(0, 0, 0, .7);
+}
+
+.bb-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: bb-marquee 46s linear infinite;
+
+  span,
+  i {
+    margin-right: 22px;
+    font: 400 26px / 1 var(--f-title);
+    letter-spacing: .06em;
+    white-space: nowrap;
+  }
+  i { color: var(--black); font-style: normal; }
+
+  @include lg { span, i { font-size: 32px; } }
+}
+@keyframes bb-marquee { to { translate: -50% 0; } }

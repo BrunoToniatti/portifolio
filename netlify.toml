@@ -1,0 +1,6 @@
+# Rotas do Angular: qualquer caminho devolve o index.html e o app resolve a rota no navegador.
+# (Só redirecionamento: comando de build e pasta de publicação continuam os do painel do Netlify.)
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
